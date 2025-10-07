@@ -1,0 +1,64 @@
+version: "3.4"
+
+services:
+  web:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+    ports:
+      - "5000:8080"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+
+  init-keycloak-db:
+    image: mcr.microsoft.com/mssql-tools
+    container_name: init-keycloak-db
+    depends_on:
+      - db
+    volumes:
+      - ./keycloak/scripts:/scripts
+    entrypoint: /bin/bash
+    command: >
+      -c '
+      echo "Waiting SQL Server to be ready...";
+      for i in {1..30}; do
+        /opt/mssql-tools/bin/sqlcmd -S db -U sa -P Password123! -Q "SELECT 1" && break;
+        sleep 2;
+      done;
+
+      echo "Executing all .sql scripts in /scripts...";
+      shopt -s nullglob;
+      scripts=(./scripts/*.sql);
+
+      if [ $${#scripts[@]} -eq 0 ]; then
+        echo "No SQL scripts found. Skipping execution.";
+      else
+        for script in "$${scripts[@]}"; do
+          echo "Running $$script...";
+          /opt/mssql-tools/bin/sqlcmd -S db -U sa -P Password123! -i "$$script";
+          if [ $$? -ne 0 ]; then
+            echo "Error executing $$script";
+            exit 1;
+          fi;
+        done;
+        echo "All scripts executed successfully.";
+      fi
+      '
+    networks:
+      - myapp
+
+  keycloak:
+    depends_on:
+      init-keycloak-db:
+        condition: service_completed_successfully
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+
+      - KC_DB=mssql
+      - KC_DB_URL=jdbc:sqlserver://db:1433;databaseName=gamerhub_keycloak;encrypt=false;trustServerCertificate=true
+      - KC_DB_USERNAME=sa
+      - KC_DB_PASSWORD=Password123!
+
+      - KC_HEALTH_ENABLED=true
+      - KEYCLOAK_IMPORT=/opt/keycloak/data/import/realm-export.json

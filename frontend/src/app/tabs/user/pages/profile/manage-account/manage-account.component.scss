@@ -1,0 +1,33 @@
+
+:host {
+  width: 100%;
+}
+
+ion-card {
+  max-height: 100%;
+  height: auto;
+  overflow: auto;
+  padding-bottom: 1rem;
+}
+
+ion-item {
+  --padding-start: 0;
+  --background: #1c1c1d;
+}
+
+.flags-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+img {
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+.dimmed {
+  opacity: 0.2;
+  transform: scale(0.9);
+}
+

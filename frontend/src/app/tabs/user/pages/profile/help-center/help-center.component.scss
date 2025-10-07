@@ -1,0 +1,23 @@
+.feedback-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1rem;
+}
+
+ion-textarea, ion-item {
+  --background: transparent;
+  border: whitesmoke 1px solid;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+input {
+  padding-left: 1rem;
+}
+
+ion-textarea {
+  height: 15rem;
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
+}

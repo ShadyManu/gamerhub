@@ -1,0 +1,147 @@
+
+.form-fields {
+  flex: 1;
+}
+
+#username-field {
+  overflow: hidden;
+}
+
+.show {
+  animation: slideDown 0.3s ease-in-out forwards;
+  display: block !important;
+  max-height: 60px;
+}
+
+.hide {
+  animation: slideUp 0.3s ease-in-out forwards;
+  max-height: 0;
+  margin: 0!important;
+  padding: 0;
+  opacity: 0;
+}
+
+.username-error {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+ion-item:not(:first-child) {
+  margin-top: 1rem;
+}
+
+ion-item.hidden {
+  margin: 0;
+}
+
+span {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.custom-input {
+  --background: rgba(255, 255, 255, 0.1);
+  --border-radius: 0.5rem;
+  --padding-start: 0.75rem;
+  --padding-end: 0.75rem;
+  --highlight-color-focused: transparent;
+  border-radius: 0.5rem;
+
+  ion-icon {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.25rem;
+  }
+
+  ion-input {
+    --color: #fff;
+    --placeholder-color: rgba(255, 255, 255, 0.6);
+    --placeholder-opacity: 1;
+    --padding-start: 0.625rem;
+    font-size: 1rem;
+  }
+}
+
+.error-message {
+  color: #ff7676;
+  font-size: 0.75rem;
+  padding-left: 0.75rem;
+  margin-top: -0.5rem;
+  margin-bottom: 0.75rem;
+}
+.action-button {
+  --background: rgba(34, 2, 69, 0.6);
+  --background-activated: rgba(34, 2, 69, 0.8);
+  --background-focused: rgba(34, 2, 69, 0.8);
+  --background-hover: rgba(50, 20, 100, 0.6);
+  --border-radius: 0.5rem;
+  --box-shadow: none;
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: none;
+  height: 1.75rem
+}
+
+.error-border {
+  outline: 2px #ff3333 solid;
+}
+
+.valid-border {
+  outline: 2px #5CE65C solid;
+}
+
+.green-color {
+  color: #5CE65C;
+}
+
+.red-color {
+  color: #ff3333;
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-1.25rem);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 3.75rem;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 3.75rem;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-1.25rem);
+    max-height: 0;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}

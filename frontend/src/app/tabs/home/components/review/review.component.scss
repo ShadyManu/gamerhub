@@ -1,0 +1,38 @@
+:host {
+  width: 100%;
+}
+
+.review-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: scroll;
+  padding: 1rem;
+}
+
+.review-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.review-avatar-nickname {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.review-text {
+  word-break: break-all;
+  overflow-wrap: break-word;
+  white-space: break-spaces;
+}
+
+.review-footer {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

@@ -1,0 +1,171 @@
+<form [formGroup]="authForm()" (ngSubmit)="onSubmitClick()">
+  <div class="form-fields">
+    <!-- Username, first name, last name fields - only for register -->
+    @if (hasUserInteracted()) {
+      <!-- USERNAME -->
+      <ion-item
+        class="custom-input"
+        id="username-field"
+        [class.hide]="!isSignUp()"
+        [class.show]="isSignUp()"
+        [class.error-border]="
+          authForm().get('username')?.touched &&
+          authForm().get('username')?.errors
+        "
+        [class.valid-border]="
+          authForm().get('username')?.touched &&
+          !authForm().get('username')?.errors
+        "
+      >
+        <ion-icon name="person-outline" slot="start" />
+        <ion-input
+          type="text"
+          formControlName="username"
+          [placeholder]="'USER.AUTH.USERNAME_PLACEHOLDER' | translate"
+          [min]="minCharactersUsernam"
+          [max]="maxCharactersUsername"
+          (input)="removeSpaces($event)"
+          value="''"
+        />
+      </ion-item>
+      <span [class.hide]="!isSignUp()" [class.show]="isSignUp()">{{
+        "USER.AUTH.USERNAME_HELPER" | translate
+      }}</span>
+
+      <!-- FIRST NAME -->
+      <ion-item
+        class="custom-input"
+        id="first-name-field"
+        [class.hide]="!isSignUp()"
+        [class.show]="isSignUp()"
+        [class.error-border]="
+          authForm().get('firstName')?.touched &&
+          authForm().get('firstName')?.errors
+        "
+        [class.valid-border]="
+          authForm().get('firstName')?.touched &&
+          !authForm().get('firstName')?.errors
+        "
+      >
+        <ion-icon name="person-outline" slot="start" />
+        <ion-input
+          type="text"
+          formControlName="firstName"
+          [placeholder]="'USER.AUTH.FIRST_NAME_PLACEHOLDER' | translate"
+          [min]="minCharactersFirstName"
+          [max]="maxCharactersFirstName"
+          value="''"
+        />
+      </ion-item>
+
+      <!-- LAST NAME -->
+      <ion-item
+        class="custom-input"
+        id="last-name-field"
+        [class.hide]="!isSignUp()"
+        [class.show]="isSignUp()"
+        [class.error-border]="
+          authForm().get('lastName')?.touched &&
+          authForm().get('lastName')?.errors
+        "
+        [class.valid-border]="
+          authForm().get('lastName')?.touched &&
+          !authForm().get('lastName')?.errors
+        "
+      >
+        <ion-icon name="person-outline" slot="start" />
+        <ion-input
+          type="text"
+          formControlName="lastName"
+          [placeholder]="'USER.AUTH.LAST_NAME_PLACEHOLDER' | translate"
+          [min]="minCharactersLastName"
+          [max]="maxCharactersLastName"
+          value="''"
+        />
+      </ion-item>
+
+      <!-- EMAIL -->
+      <ion-item
+        class="custom-input"
+        id="email-field"
+        [class.hide]="!isSignUp()"
+        [class.show]="isSignUp()"
+        [class.error-border]="
+          authForm().get('email')?.touched && authForm().get('email')?.errors
+        "
+        [class.valid-border]="
+          authForm().get('email')?.touched && !authForm().get('email')?.errors
+        "
+      >
+        <ion-icon name="mail-outline" slot="start" />
+        <ion-input
+          type="text"
+          formControlName="email"
+          [placeholder]="'USER.AUTH.EMAIL_PLACEHOLDER' | translate"
+          [min]="minCharactersLastName"
+          [max]="maxCharactersLastName"
+          value="''"
+        />
+      </ion-item>
+    }
+
+    <!-- Identifier field -->
+    @if (!isSignUp()) {
+      <ion-item
+        class="custom-input"
+        id="identifier-field"
+        [class.shake]="applyShakeAnimation()"
+      >
+        <ion-icon name="mail-outline" slot="start" />
+        <ion-input
+          formControlName="identifier"
+          [placeholder]="'USER.AUTH.IDENTIFIER_PLACEHOLDER' | translate"
+        />
+      </ion-item>
+    }
+
+    <!-- Password field -->
+    <ion-item
+      class="custom-input"
+      [class.error-border]="
+        isSignUp() &&
+        authForm().get('password')?.touched &&
+        authForm().get('password')?.errors
+      "
+      [class.valid-border]="
+        isSignUp() &&
+        authForm().get('password')?.touched &&
+        !authForm().get('password')?.errors
+      "
+      [class.shake]="applyShakeAnimation()"
+    >
+      <ion-icon name="lock-closed-outline" slot="start" />
+      <ion-input
+        [type]="'password'"
+        formControlName="password"
+        [placeholder]="'USER.AUTH.PASSWORD_PLACEHOLDER' | translate"
+      />
+    </ion-item>
+    @if (isSignUp()) {
+      <span>{{ "USER.AUTH.PASSWORD_HELPER" | translate }}</span>
+    }
+
+    <!-- Main action button -->
+    <div style="margin-top: 1rem">
+      <ion-button
+        expand="block"
+        class="action-button"
+        type="submit"
+        #submitButton
+      >
+        @if (isSuccessful()) {
+          <app-success-animation style="height: 100%; width: 100%" />
+        } @else if (!isLoading()) {
+          <div>{{ isSignUp() ? "REGISTER" : "LOGIN" }}</div>
+        } @else {
+          <app-spinner type="circular" />
+        }
+      </ion-button>
+    </div>
+  </div>
+</form>

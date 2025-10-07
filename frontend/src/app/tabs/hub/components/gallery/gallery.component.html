@@ -1,0 +1,12 @@
+<swiper-container slides-per-view="4" pagination="true">
+  @for (file of hubStore.session()?.fileResources; track file.id) {
+    <swiper-slide>
+      <img
+        [src]="file.url"
+        [alt]="file.name"
+        (click)="selectedFile.emit(file)"
+        (keydown)="selectedFile.emit(file)"
+      />
+    </swiper-slide>
+  }
+</swiper-container>

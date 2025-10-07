@@ -1,0 +1,84 @@
+<ion-card
+  class="room-card"
+  [class.vertical-layout]="isVerticalLayout()"
+  [class.horizontal-layout]="!isVerticalLayout()"
+  [style.margin-bottom]="isVerticalLayout() ? '2rem' : '0'"
+>
+  <ion-img
+    [src]="roomPreview().gameImageUrl"
+    [alt]="roomPreview().gameName"
+    [class.vertical-layout]="isVerticalLayout()"
+    [class.horizontal-layout]="!isVerticalLayout()"
+  />
+  <div
+    class="card-description"
+    [class.vertical-layout]="isVerticalLayout()"
+    [class.horizontal-layout]="!isVerticalLayout()"
+  >
+    <div
+      style="
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      "
+    >
+      <h5 class="game-name">
+        {{ roomPreview().gameName }}
+      </h5>
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 0.25rem;
+        "
+      >
+        {{ roomPreview().numberOfParticipants }}
+        <ion-icon name="people-outline" />
+      </div>
+    </div>
+    <p>{{ roomPreview().name }}</p>
+    <div class="buttons-container">
+      <span class="visit-website-btn">
+        <ion-icon name="game-controller-outline" />
+        {{ roomPreview().numberOfActiveSessions }}
+        {{ "HUB.ROOMS.SESSIONS_AVAILABLE" | translate }}
+      </span>
+      <div class="action-buttons">
+        @if (isVerticalLayout()) {
+          <ion-button
+            color="warning"
+            size="small"
+            (click)="onEditButtonClick.emit(roomPreview())"
+            (keydown)="onEditButtonClick.emit(roomPreview())"
+          >
+            <ion-icon name="create-outline" />
+          </ion-button>
+        }
+
+        @if (!isVerticalLayout()) {
+          <ion-button
+            color="danger"
+            size="small"
+            (click)="onLeaveButtonClick.emit(roomPreview())"
+            (keydown)="onLeaveButtonClick.emit(roomPreview())"
+          >
+            <ion-icon name="chevron-back-outline" />
+          </ion-button>
+        }
+
+        <ion-button
+          color="medium"
+          size="small"
+          (click)="onJoinButtonClick.emit(roomPreview())"
+          (keydown)="onJoinButtonClick.emit(roomPreview())"
+        >
+          <ion-icon name="chevron-forward-outline" />
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-card>

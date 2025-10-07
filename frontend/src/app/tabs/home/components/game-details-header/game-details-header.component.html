@@ -1,0 +1,101 @@
+@if (!!gameDetails()) {
+  <div class="game-header">
+    <!-- Background image -->
+    <div
+      class="game-image"
+      [style.background-image]="'url(' + gameDetails()!.imageUrl + ')'"
+    >
+      <div class="back-button">
+        <ion-button
+          shape="round"
+          fill="clear"
+          (click)="navCtrl.navigateBack('/tabs/home')"
+          (keydown)="navCtrl.navigateBack('/tabs/home')"
+        >
+          <ion-icon
+            name="arrow-back-outline"
+            slot="icon-only"
+            [size]="'large'"
+          />
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Bottom panel -->
+    <div class="game-info">
+      <!-- Title - Website -->
+      <div class="game-title-section">
+        <h1 class="game-title">{{ gameDetails()!.name }}</h1>
+        @if (!!gameDetails()!.officialWebsite) {
+          <a
+            [href]="gameDetails()!.officialWebsite"
+            class="visit-website-btn"
+            >{{ "HOME.GAME_DETAILS.VISIT_WEBSITE" | translate }}</a
+          >
+        }
+      </div>
+
+      <!-- Rating -->
+      <div class="rating-section">
+        <div class="star-rating">
+          <ion-icon name="star" class="star-icon"></ion-icon>
+          <span class="rating-value">{{
+            store.selectedGameDetails()?.averageReviews
+          }}</span>
+        </div>
+        <span class="review-count"
+          >( {{ store.selectedGameDetails()?.totalReviews?.toLocaleString() }}
+          {{ "HOME.GAME_DETAILS.REVIEWS" | translate }} )</span
+        >
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Details -->
+      <div class="details-section">
+        <div class="detail-item">
+          <div class="icon-details-wrapper">
+            <ion-icon name="code-working" />
+            <div class="detail-label">
+              {{ "HOME.GAME_DETAILS.DEVELOPERS" | translate }}
+            </div>
+          </div>
+          <div class="detail-value">
+            {{
+              !!gameDetails()!.developers ? gameDetails()!.developers : "N/A"
+            }}
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="icon-details-wrapper">
+            <ion-icon name="document-text" />
+            <div class="detail-label">
+              {{ "HOME.GAME_DETAILS.PUBLISHERS" | translate }}
+            </div>
+          </div>
+          <div class="detail-value">
+            {{
+              !!gameDetails()!.publishers ? gameDetails()!.publishers : "N/A"
+            }}
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="icon-details-wrapper">
+            <ion-icon name="calendar" />
+            <div class="detail-label">
+              {{
+                (gameDetails()!.isComingSoon
+                  ? "HOME.GAME_DETAILS.RELEASE"
+                  : "HOME.GAME_DETAILS.RELEASED"
+                ) | translate
+              }}
+            </div>
+          </div>
+          <div class="detail-value">{{ gameDetails()!.releaseDate }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

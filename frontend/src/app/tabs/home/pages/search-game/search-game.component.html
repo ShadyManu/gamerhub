@@ -1,0 +1,33 @@
+<ion-content
+  color="dark"
+  class="ion-padding"
+  style="padding-bottom: 0"
+  [scrollY]="false"
+>
+  <div class="home-container">
+    <h3 size="medium">{{ "HOME.SEARCH_GAME.TITLE" | translate }}</h3>
+    <div>
+      <app-search-bar
+        (searchQuery)="onSearchQuery($event)"
+        [searchPlaceholder]="'HOME.SEARCH_GAME.INPUT_PLACEHOLDER' | translate"
+      />
+    </div>
+    <div class="cards-container">
+      @for (
+        card of store.filteredGamePreviews();
+        track $index;
+        let isLast = $last
+      ) {
+        <app-card
+          [gamePreview]="card"
+          (cardSelected)="onCardSelected($event)"
+          almostVisible
+          [isLast]="isLast"
+          (loadMoreResults)="onLoadMoreResults()"
+        />
+      }
+      <app-card-skeleton *ngIf="showSkeletons()" [quantity]="3" />
+      <app-spinner *ngIf="isSearchResultLoading() && !showSkeletons()" />
+    </div>
+  </div>
+</ion-content>

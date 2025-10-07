@@ -1,0 +1,29 @@
+<div
+  class="review-container"
+  almostVisible
+  (visibilityChange)="onVisibilityChange($event)"
+  [rootMargin]="'0px'"
+>
+  <div class="review-header">
+    <div class="review-avatar-nickname">
+      <ion-avatar>
+        <img [src]="review().profilePicture" [alt]="review().nickname" />
+      </ion-avatar>
+      <span>{{ review().nickname }}</span>
+    </div>
+
+    <ion-icon
+      [name]="review().isPositive ? 'thumbs-up' : 'thumbs-down'"
+      [ngStyle]="{ color: review().isPositive ? '#48C637' : '#D00104' }"
+    />
+  </div>
+
+  <div>
+    <span class="review-text">{{ review().review | decodeHtml }}</span>
+  </div>
+
+  <div class="review-footer">
+    <ion-icon name="time-outline" />
+    {{ review().playTime }} {{ "HOME.GAME_DETAILS.PLAYED" | translate }}
+  </div>
+</div>

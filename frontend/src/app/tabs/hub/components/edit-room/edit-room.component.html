@@ -1,0 +1,147 @@
+<div class="edit-room-container">
+  <!-- Edit name of the room -->
+  <div>
+    <h1>
+      {{ roomPreview()?.gameName }}
+    </h1>
+    <h4>{{ "HUB.ROOMS.EDIT_ROOM_NAME" | translate }}</h4>
+    <ion-list [inset]="true">
+      <ion-item
+        [style.outline]="roomNameControl.invalid ? '1px solid red' : ''"
+      >
+        <ion-input
+          aria-label="Name"
+          [formControl]="roomNameControl"
+        /> </ion-item
+    ></ion-list>
+  </div>
+
+  <!-- Pending invites -->
+  <div>
+    <h4>{{ "HUB.ROOMS.EDIT_ROOM_PENDING" | translate }}</h4>
+    @if (pendings()?.length === 0) {
+      <p>{{ "COMMON.NONE" | translate }}</p>
+    } @else {
+      @for (pending of pendings(); track $index) {
+        <ion-chip
+          [style.background-color]="
+            pendingLegends()[pending.username] ? '#f4c542' : 'red'
+          "
+        >
+          <ion-avatar>
+            <img
+              [alt]="pending.username"
+              [src]="
+                pending.profilePicture ?? 'assets/images/default-avatar.png'
+              "
+            />
+          </ion-avatar>
+          <ion-label>{{ pending.username }}</ion-label>
+          @if (pendingLegends()[pending.username]) {
+            <ion-icon
+              name="close-outline"
+              style="color: red"
+              (click)="togglePending(pending.username)"
+              (keydown)="togglePending(pending.username)"
+            />
+          } @else {
+            <ion-icon
+              name="refresh-outline"
+              style="color: #f4c542"
+              (click)="togglePending(pending.username)"
+              (keydown)="togglePending(pending.username)"
+            />
+          }
+        </ion-chip>
+      }
+    }
+  </div>
+
+  <!-- Invite participants to the room -->
+  <div>
+    <h4>{{ "HUB.ROOMS.EDIT_ROOM_PARTICIPANTS" | translate }}</h4>
+    <div class="add-participants">
+      <div class="participants-form-container">
+        <ion-list [inset]="true">
+          <ion-item>
+            <ion-input
+              [formControl]="usernameControl"
+              [label]="'HOME.GAME_DETAILS.NEW_ROOM_INVITE_PLAYERS' | translate"
+              [placeholder]="
+                'HOME.GAME_DETAILS.NEW_ROOM_USERNAME_PLACEHOLDER' | translate
+              "
+            />
+          </ion-item>
+        </ion-list>
+        <ion-icon
+          size="large"
+          style="fill: greenyellow"
+          slot="icon-only"
+          name="add-circle-sharp"
+          aria-hidden="true"
+          [style.opacity]="usernameControl.invalid ? 0.6 : 1"
+          (click)="addUsername()"
+          (keydown)="addUsername()"
+        />
+      </div>
+      @for (username of usernames(); track $index) {
+        <ion-chip>
+          <ion-label>{{ username }}</ion-label>
+          <ion-icon
+            name="close-circle"
+            (click)="removeUsername(username)"
+            (keydown)="removeUsername(username)"
+          />
+        </ion-chip>
+      }
+    </div>
+    @for (participant of participants(); track $index) {
+      <ion-chip
+        [style.background-color]="
+          participantLegends()[participant.username] ? 'green' : '#e74c3c'
+        "
+      >
+        <ion-avatar>
+          <img
+            [alt]="participant.username"
+            [src]="
+              participant.profilePicture ?? 'assets/images/default-avatar.png'
+            "
+          />
+        </ion-avatar>
+        <ion-label>{{ participant.username }}</ion-label>
+        @if (participantLegends()[participant.username]) {
+          <ion-icon
+            name="close-outline"
+            (click)="toggleParticipant(participant.username)"
+            (keydown)="toggleParticipant(participant.username)"
+          />
+        } @else {
+          <ion-icon
+            name="refresh-outline"
+            (click)="toggleParticipant(participant.username)"
+            (keydown)="toggleParticipant(participant.username)"
+          />
+        }
+      </ion-chip>
+    }
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <ion-button
+    expand="full"
+    class="save"
+    [disabled]="roomNameControl.invalid"
+    (click)="onSubmit()"
+    (keydown)="onSubmit()"
+    >{{ "HUB.ROOMS.EDIT_ROOM_SAVE" | translate }}</ion-button
+  >
+  <ion-button
+    expand="full"
+    class="delete"
+    (click)="onDeleteRoom()"
+    (keydown)="onDeleteRoom()"
+    >{{ "HUB.ROOMS.EDIT_ROOM_DELETE_ROOM" | translate }}</ion-button
+  >
+</div>

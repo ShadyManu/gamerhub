@@ -1,0 +1,127 @@
+<ion-content [scrollX]="false" [scrollY]="false">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{
+        "USER.PROFILE.MANAGE_ACCOUNT" | translate
+      }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list [inset]="true">
+        <form [formGroup]="manageAccountForm">
+          <!-- Email -->
+          <ion-item>
+            <ion-label position="stacked">{{
+              "USER.PROFILE.EMAIL" | translate
+            }}</ion-label>
+            <ion-input
+              type="email"
+              [disabled]="true"
+              [value]="userStore.email()"
+            />
+          </ion-item>
+          <!-- Username -->
+          <ion-item>
+            <ion-label position="stacked">{{
+              "USER.PROFILE.USERNAME" | translate
+            }}</ion-label>
+            <ion-input type="text" formControlName="username" />
+          </ion-item>
+          <!-- First Name -->
+          <ion-item>
+            <ion-label position="stacked">{{
+              "USER.PROFILE.FIRST_NAME" | translate
+            }}</ion-label>
+            <ion-input type="text" formControlName="firstName" />
+          </ion-item>
+          <!-- Last Name -->
+          <ion-item>
+            <ion-label position="stacked">{{
+              "USER.PROFILE.LAST_NAME" | translate
+            }}</ion-label>
+            <ion-input type="text" formControlName="lastName" />
+          </ion-item>
+          <!-- Old Password -->
+          <ion-item>
+            <ion-label position="stacked">{{
+              "USER.PROFILE.OLD_PASSWORD" | translate
+            }}</ion-label>
+            <ion-input type="password" formControlName="oldPassword" />
+          </ion-item>
+          <!-- New Password -->
+          <ion-item>
+            <ion-label position="stacked">{{
+              "USER.PROFILE.NEW_PASSWORD" | translate
+            }}</ion-label>
+            <ion-input type="password" formControlName="newPassword" />
+          </ion-item>
+          <!-- Confirm Password -->
+          <ion-item>
+            <ion-label position="stacked">{{
+              "USER.PROFILE.CONFIRM_PASSWORD" | translate
+            }}</ion-label>
+            <ion-input
+              type="password"
+              formControlName="confirmPassword"
+            ></ion-input>
+          </ion-item>
+          <!-- Language -->
+          <ion-item [detail]="false">
+            <ion-label position="stacked">{{
+              "USER.PROFILE.LANGUAGE" | translate
+            }}</ion-label>
+            <div class="flags-container">
+              @for (flag of flags; track flag.value) {
+                <img
+                  [src]="flag.src"
+                  [alt]="flag.value"
+                  width="32"
+                  height="32"
+                  (click)="changeLanguage(flag.value)"
+                  (keydown)="changeLanguage(flag.value)"
+                  [class.dimmed]="
+                    selectedFlag() !== null && selectedFlag() !== flag.value
+                  "
+                />
+              }
+            </div>
+          </ion-item>
+        </form>
+      </ion-list>
+      <ion-button
+        expand="block"
+        [disabled]="hasUpdated() || manageAccountForm.invalid"
+        [color]="hasUpdated() ? 'success' : 'tertiary'"
+        style="margin-top: 1rem"
+        (click)="onSubmit()"
+        (keydown)="onSubmit()"
+      >
+        @if (isUpdating()) {
+          <app-spinner type="circular" [color]="'medium'" />
+        } @else {
+          {{
+            (hasUpdated()
+              ? "USER.PROFILE.PROFILE_UPDATED"
+              : "USER.PROFILE.UPDATE_PROFILE"
+            ) | translate
+          }}
+        }
+      </ion-button>
+      <ion-button
+        expand="block"
+        [disabled]="
+          isDeleting() || manageAccountForm.get('oldPassword')?.invalid
+        "
+        [color]="'danger'"
+        style="margin-top: 1rem"
+        (click)="onDeleteProfile()"
+        (keydown)="onDeleteProfile()"
+      >
+        @if (isDeleting()) {
+          <app-spinner type="circular" [color]="'medium'" />
+        } @else {
+          {{ "USER.PROFILE.DELETE_PROFILE" | translate }}
+        }
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

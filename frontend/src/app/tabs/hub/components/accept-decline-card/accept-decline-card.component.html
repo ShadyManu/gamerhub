@@ -1,0 +1,52 @@
+<div class="second-row">
+  @if (showJoinButton()) {
+    <ion-button
+      shape="round"
+      size="small"
+      class="accept-button"
+      (click)="joinId.emit(id())"
+      (keydown)="joinId.emit(id())"
+    >
+      {{ "HUB.ROOMS.JOIN_BUTTON" | translate }}
+    </ion-button>
+  }
+
+  @if (showAcceptButton()) {
+    <ion-button
+      shape="round"
+      size="small"
+      class="accept-button"
+      (click)="acceptId.emit(id())"
+      (keydown)="acceptId.emit(id())"
+      >{{ "HUB.ROOMS.ACCEPT_BUTTON" | translate }}</ion-button
+    >
+  }
+
+  @if (showDeleteButton()) {
+    <ion-button
+      shape="round"
+      size="small"
+      class="decline-button"
+      (click)="deleteId.emit(id())"
+      (keydown)="deleteId.emit(id())"
+    >
+      {{ "HUB.ROOMS.DELETE_BUTTON" | translate }}
+    </ion-button>
+  }
+
+  @if (showDeclineButton() || showLeaveButton()) {
+    <ion-button
+      shape="round"
+      size="small"
+      class="decline-button"
+      (click)="declineId.emit(id())"
+      (keydown)="declineId.emit(id())"
+    >
+      {{
+        showDeclineButton()
+          ? ("HUB.ROOMS.DECLINE_BUTTON" | translate)
+          : ("HUB.ROOMS.LEAVE_BUTTON" | translate)
+      }}
+    </ion-button>
+  }
+</div>

@@ -1,0 +1,19 @@
+.rooms-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+
+  overflow: auto;
+}
+
+swiper-slide {
+  width: 100%!important;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.no-rooms-text {
+  font-size: 0.75rem;
+  font-style: italic;
+}

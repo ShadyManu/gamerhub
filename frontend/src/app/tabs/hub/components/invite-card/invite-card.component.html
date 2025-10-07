@@ -1,0 +1,25 @@
+<div class="invite-card">
+  <div class="first-row">
+    <ion-img
+      [src]="pendingInvite().gameImage"
+      [alt]="pendingInvite().gameName"
+    />
+    <div class="invite-info">
+      <h3>{{ pendingInvite().gameName }}</h3>
+      <div>
+        <span class="invited-by"
+          >{{ "HUB.ROOMS.INVITED_BY" | translate }}:</span
+        >
+        <span class="invited-by-username">
+          {{ pendingInvite().invitedBy }}</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <app-accept-decline-card
+    [id]="pendingInvite().roomId"
+    (acceptId)="acceptInvite.emit(pendingInvite())"
+    (declineId)="declineInvite.emit(pendingInvite())"
+  />
+</div>

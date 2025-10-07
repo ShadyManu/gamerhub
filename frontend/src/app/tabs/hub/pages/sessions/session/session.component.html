@@ -1,0 +1,135 @@
+<ion-content
+  color="dark"
+  class="ion-padding session-page"
+  style="padding-bottom: 0"
+>
+  @if (hubStore.session() && hubStore.session()?.id) {
+    <div class="session-container">
+      <ion-refresher
+        slot="fixed"
+        (ionRefresh)="refreshPage($event)"
+        [mode]="'ios'"
+        pullFactor="0.3"
+        pullMin="40"
+      >
+        <ion-refresher-content></ion-refresher-content>
+      </ion-refresher>
+      <!-- Session name -->
+      <h2 size="medium" style="width: 100%">
+        {{ hubStore.session()?.name }}
+      </h2>
+
+      <!-- Participants -->
+      <div class="participants-container" [style.display]="'block'">
+        <h3>
+          {{ "HUB.SESSIONS.SESSION.PARTICIPANTS" | translate }}
+        </h3>
+        <div class="avatar-container">
+          @for (
+            participant of hubStore.session()?.participants;
+            track participant.id
+          ) {
+            <div class="participant-chip">
+              <ion-avatar>
+                <img
+                  [alt]="participant.username"
+                  [src]="
+                    participant.profilePicture ??
+                    'assets/images/default-avatar.png'
+                  "
+                />
+              </ion-avatar>
+              <span>{{ participant.username }}</span>
+              @if (participant.role === ROLE_ENUM.Host) {
+                <div class="host-label">
+                  {{ "HUB.SESSIONS.SESSION.HOST" | translate }}
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Live chat -->
+      <div class="live-conversation-container">
+        <h3>
+          {{ "HUB.SESSIONS.SESSION.LIVE_CONVERSATION" | translate }}
+        </h3>
+        @if (!isChatLoading()) {
+          <div
+            class="card-host-preview"
+            (click)="openLiveChat()"
+            (keydown)="openLiveChat()"
+          >
+            <app-chat-preview />
+          </div>
+        } @else {
+          <app-spinner />
+        }
+      </div>
+
+      <!-- File resources -->
+      <h3 [style.display]="'block'">
+        {{ "HUB.SESSIONS.SESSION.GALLERY" | translate }}
+      </h3>
+      <div class="gallery-container" [style.display]="'block'">
+        <app-gallery (selectedFile)="handleClickOnImage($event)" />
+        <div
+          class="modal-content"
+          [class.open]="isModalOpen()"
+          [style.display]="isModalOpen() ? 'flex' : 'none'"
+          (click)="isModalOpen.set(false)"
+          (keydown)="isModalOpen.set(false)"
+        >
+          <img
+            [src]="selectedFileResource()?.url"
+            [alt]="selectedFileResource()?.name"
+            class="full-image"
+            (click)="$event.stopPropagation()"
+            (keydown)="$event.stopPropagation()"
+          />
+        </div>
+      </div>
+
+      <!-- Polls -->
+      <div class="polls-container" [style.display]="'flex'">
+        <h3>
+          {{ "HUB.SESSIONS.SESSION.POLLS" | translate }}
+        </h3>
+        <ion-button
+          shape="round"
+          size="small"
+          color="tertiary"
+          (click)="isCreatePollModalOpen.set(true)"
+          (keydown)="isCreatePollModalOpen.set(true)"
+        >
+          <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+        </ion-button>
+      </div>
+      <div class="polls" [style.display]="'block'">
+        <swiper-container slides-per-view="1" pagination="true">
+          @for (poll of hubStore.polls(); track poll.id) {
+            <swiper-slide style="padding: 0rem 0.5rem">
+              <app-poll-preview [poll]="poll" />
+            </swiper-slide>
+          }
+        </swiper-container>
+      </div>
+    </div>
+
+    <ion-modal
+      #modal
+      [isOpen]="isCreatePollModalOpen()"
+      [mode]="'ios'"
+      [presentingElement]="presentingElement"
+      [keepContentsMounted]="false"
+      (didDismiss)="isCreatePollModalOpen.set(false)"
+    >
+      <ng-template>
+        <ion-content [scrollX]="false" [scrollY]="false" color="dark">
+          <app-create-poll (closeModal)="isCreatePollModalOpen.set(false)" />
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+  }
+</ion-content>

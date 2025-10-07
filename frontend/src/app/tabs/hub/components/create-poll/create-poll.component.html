@@ -1,0 +1,94 @@
+<div class="create-modal-container">
+  <h4>{{ "HUB.SESSIONS.SESSION.CREATE_POLL_TITLE" | translate }}</h4>
+  <div class="form">
+    <div class="form-content">
+      <!-- Question and duration inputs -->
+      <div class="question-duration-row">
+        <div class="question">
+          <label for="question">{{
+            "HUB.SESSIONS.SESSION.CREATE_POLL_QUESTION_LABEL" | translate
+          }}</label>
+          <ion-input
+            id="question"
+            type="text"
+            [min]="CREATE_POLL_FORM.QUESTION.MIN_CHARACTERS"
+            [max]="CREATE_POLL_FORM.QUESTION.MAX_CHARACTERS"
+            [placeholder]="
+              'HUB.SESSIONS.SESSION.CREATE_POLL_QUESTION_PLACEHOLDER'
+                | translate
+            "
+            [value]="question()"
+            (ionInput)="question.set($event.target.value?.toString() ?? '')"
+          />
+        </div>
+        <div>
+          <label for="duration">{{
+            "HUB.SESSIONS.SESSION.CREATE_POLL_DURATION_LABEL" | translate
+          }}</label>
+          <ion-input
+            id="duration"
+            clearInput="number-input"
+            type="number"
+            [min]="CREATE_POLL_FORM.END_DATE_IN_HOURS.MIN"
+            [max]="CREATE_POLL_FORM.END_DATE_IN_HOURS.MAX"
+            [placeholder]="
+              'HUB.SESSIONS.SESSION.CREATE_POLL_DURATION_PLACEHOLDER'
+                | translate
+            "
+            [value]="durationInHours()"
+            (ionInput)="updateDuration($event)"
+          />
+        </div>
+      </div>
+
+      <!-- Options input -->
+      <div class="options-row">
+        <div class="options-header">
+          <label for="options">{{
+            "HUB.SESSIONS.SESSION.CREATE_POLL_OPTION_LABEL" | translate
+          }}</label>
+          <ion-icon
+            name="add-circle-outline"
+            class="add-option-icon add"
+            (click)="addOption()"
+            (keydown.enter)="addOption()"
+            [style.opacity]="
+              options().length >= CREATE_POLL_FORM.OPTION.MAX_COUNT ? 0.5 : 1
+            "
+          />
+        </div>
+        @for (option of options(); track $index) {
+          <div class="options-container">
+            <ion-input
+              id="options"
+              type="text"
+              [min]="CREATE_POLL_FORM.OPTION.MIN_CHARACTERS"
+              [max]="CREATE_POLL_FORM.OPTION.MAX_CHARACTERS"
+              [placeholder]="
+                'HUB.SESSIONS.SESSION.CREATE_POLL_OPTION_PLACEHOLDER'
+                  | translate
+              "
+              [value]="option"
+              (ionInput)="updateOption($index, $event)"
+            />
+            <ion-icon
+              name="remove-circle-outline"
+              class="remove-option-icon remove"
+              [style.opacity]="
+                options().length <= CREATE_POLL_FORM.OPTION.MIN_COUNT ? 0.5 : 1
+              "
+              (click)="removeOption($index)"
+              (keydown.enter)="removeOption($index)"
+            />
+          </div>
+        }
+      </div>
+    </div>
+    <ion-button
+      [disabled]="!isFormValid()"
+      (click)="onSubmit()"
+      (keydown.enter)="onSubmit()"
+      >{{ "HUB.SESSIONS.SESSION.CREATE_POLL_BUTTON" | translate }}</ion-button
+    >
+  </div>
+</div>

@@ -1,0 +1,1453 @@
+{
+	"info": {
+		"_postman_id": "32306440-c836-4978-99db-e1d340c38f7f",
+		"name": "GamerHub",
+		"description": "APIS have some scripts which will interact with environment variables.\n\nHere's what a normal flux would look like:\n\nAuth:\n\n- Register\n    \n- Login -> this will save accessToken and refreshTokern as env variables. Token will be valid for 5 minutes only, so you either trigger again login or refresh after that timespan (otherwise, you will get Unauthorized for most of the apis)\n    \n- Refresh -> this will refresh accessToken and refreshToken\n    \n- Logout -> this will clear accessToken and refreshToken\n    \n- UpdateMyUser\n    \n- DeleteMyUser -> this will clear accessToken and refreshToken\n    \n- Register -> register again after we deleted the user\n    \n- Login -> save AT and RT back to env variables\n    \n- \\[optional\\] UploadProfilePicture -> this will need a picture as file inside the body\n    \n\nSteam:\n\n- GetNumberOfCurrentPlayers\n    \n- GetSteamReviews\n    \n\nGame:\n\n- Previews -> this will save CounterStrike 2 gameId as env variable, onlt if there will be this game inside the local database;\n    \n- GameDetails\n    \n\nRoom:\n\n- CreateRoom\n    \n- EditRoomAndInviteUsers\n    \n- GetMyRooms -> this will save first roomId created as env variable and we can see that the new room name is the one used inside EditRoomAndInviteUsers request\n    \n- PendingInvites, GetJoinedRooms, GetRoomParticipants, ResponInvite, RemoveUsersFromRoom -> will return empty unless we create another user and make the two users interact, inviting and accepting invites\n    \n- CanCreateRoom -> this will return false because we can't create another room of the same game we already created one\n    \n\nSession:\n\n- CreateSession -> this will save the sessionId as env variable\n    \n- GetSessionsPreview\n    \n- GetSession -> will give back the session we have created, because when we create a session, you automatically join it\n    \n- RespondInvite -> using as action parameter the value 2, which means you decided to leave that session you have created\n    \n- GetSession -> we can see the effect of the previous call, we left the session, so we can't see anymore the session\n    \n- RespondInvite -> using as action parameter the value 1, which means 'Yes', so we joined back the session\n    \n- GetSession -> We can see now that we joined back the session, we are able to see the detials of the session\n    \n\nPolls:\n\n- CreatePoll -> will set PollId as environment variable\n    \n- AnswerPoll -> Will need one OptionId to test this API. You can fetch againt the  \n    Session->GetSession to see the poll we have created and all the Options Ids\n    \n\nFeedback:\n\n- CreateFeedback\n    \n\n---\n\nClean what we have created\n\nSession:\n\n- DeleteSession\n    \n\nRoom:\n\n- DeleteRoom\n    \n\nAuth:\n\n- DeleteMyUser\n    \n\n---\n\nThe folder 'PUBLIC_STEAM_APIS' are some apis that are used inside the SteamService of the backend.\n\nThese are public apis to retrieve some info about games:\n\n- GetAppList/v2/ -> gives back a huge array with all the games present inside the Steam Store. For each game, it will give back the appId and the name.\n    \n- AppDetails -> You can get the entire details of a single game, using the appId\n    \n- GetNumberOfCurrentPlayers -> Using the appId, you can fetch how many players are playing that game right now\n    \n- GetReviews -> using appId, it will give back reviews of that game. Reviews are paginated, and to fetch the next page, you need append the cursor to the query, which is provided and updated to every request",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33289297"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"{{password}}\",\r\n    \"firstName\": \"{{firstName}}\",\r\n    \"lastName\": \"{{lastName}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"const accessToken = jsonData?.data?.token?.accessToken;\r",
+									"const refreshToken = jsonData?.data?.token?.refreshToken;\r",
+									"\r",
+									"if (!accessToken || !refreshToken) return;\r",
+									"\r",
+									"pm.collectionVariables.set(\"accessToken\", accessToken);\r",
+									"pm.collectionVariables.set(\"refreshToken\", refreshToken); \r",
+									"console.log(\"Token and RefreshToken saved as environment variables.\");"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"identifier\": \"{{email}}\",\r\n    \"password\": \"{{password}}\"\r\n}\r\n/*\r\nYou can use both username or email as identifier\r\n*/",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null,
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"console.log(pm.response.code)\r",
+									"const status = pm.response.code;\r",
+									"if (status !== 200) return;\r",
+									"\r",
+									"pm.collectionVariables.set(\"accessToken\", \"\");\r",
+									"pm.collectionVariables.set(\"refreshToken\", \"\"); \r",
+									"console.log(\"Token and RefreshToken values removed from environment variables.\");\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"refreshToken\": \"{{refreshToken}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/auth/logout",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null,
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"const accessToken = jsonData?.data?.accessToken;\r",
+									"const refreshToken = jsonData?.data?.refreshToken;\r",
+									"if (!accessToken || !refreshToken) return;\r",
+									"\r",
+									"pm.collectionVariables.set(\"accessToken\", accessToken);\r",
+									"pm.collectionVariables.set(\"refreshToken\", refreshToken); \r",
+									"console.log(\"Token and RefreshToken refreshed from environment variables.\");"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"refreshToken\": \"{{refreshToken}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/auth/refresh",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"refresh"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null,
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteMyUser",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"const response = jsonData.data;\r",
+									"if (!response) return;\r",
+									"\r",
+									"pm.collectionVariables.set(\"accessToken\", \"\");\r",
+									"pm.collectionVariables.set(\"refreshToken\", \"\"); \r",
+									"console.log(\"Token and RefreshToken values removed from environment variables.\");"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"password\": \"{{password}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/auth/delete",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateMyUser",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"newUsername\": \"Updated_{{username}}\",\r\n    \"newFirstName\": \"Updated {{firstName}}\",\r\n    \"newLastName\": \"Updated {{lastName}}\",\r\n    \"oldPassword\": \"{{password}}\",\r\n    \"newPassword\": \"\",\r\n    \"confirmPassword\": \"\",\r\n    \"language\": 2\r\n}\r\n\r\n/*\r\nLanguage is an Enum:\r\npublic enum LanguageEnum : short\r\n{\r\n    IT_IT = 0,\r\n    ES_ES = 1,\r\n    EN_EN = 2\r\n}\r\n*/",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/auth/update",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UploadProfilePicture",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/auth/upload-profile-picture",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"upload-profile-picture"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Api endpoints created by .NET 8 framework"
+		},
+		{
+			"name": "Chat",
+			"item": [
+				{
+					"name": "GetMessages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{url}}:8080/api/chat/e3aefd3f-1da3-4679-aefa-692ad49957c4",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"chat",
+								"e3aefd3f-1da3-4679-aefa-692ad49957c4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UploadPicture",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "sessionId",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/chat/upload-picture",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"chat",
+								"upload-picture"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUsers",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"sessionId\": \"\",\r\n    \"usernames\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/chat/users",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"chat",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeletePicture",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "sessionId",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/chat/{sessonId}/{sessionFileResourceId}",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"chat",
+								"{sessonId}",
+								"{sessionFileResourceId}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Feedback",
+			"item": [
+				{
+					"name": "CreateFeedback",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Test title\",\r\n    \"message\": \"Test message of the feedback!\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/feedback",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"feedback"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Game",
+			"item": [
+				{
+					"name": "Previews",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"const gameIdCounterStrike = jsonData.data?.[0].id;\r",
+									"if (!gameIdCounterStrike) return;\r",
+									"\r",
+									"pm.collectionVariables.set(\"gameIdCounterStrike\", gameIdCounterStrike);\r",
+									"console.log(\"Counter-Strike 2 gameId saved inside environment variables.\");"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{url}}:8080/api/game/previews?name=counter-strike 2&skip=0",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"game",
+								"previews"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "counter-strike 2"
+								},
+								{
+									"key": "skip",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GameDetails",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{url}}:8080/api/game/game-details?id={{gameIdCounterStrike}}&appId={{counterStrikeAppId}}",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"game",
+								"game-details"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "{{gameIdCounterStrike}}"
+								},
+								{
+									"key": "appId",
+									"value": "{{counterStrikeAppId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Room",
+			"item": [
+				{
+					"name": "ParticipantsInteractions",
+					"item": [
+						{
+							"name": "RemoveUsersFromRoom",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"roomId\": \"{{roomId}}\",\r\n    \"userIds\": []\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/remove-users",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"remove-users"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "EditRoomAndInviteUsers",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"roomId\": \"{{roomId}}\",\r\n    \"roomName\": \"New CS-GO 2 room name\",\r\n    \"usersToAdd\": [],\r\n    \"usersToRemove\": []\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/edit",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"edit"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "RespondInvite",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"roomId\": \"{{roomId}}\",\r\n    \"action\": 1\r\n}\r\n\r\n/*\r\n\"action\" is an enum:\r\n\r\npublic enum WillParticipateEnum : short\r\n{\r\n    Yes = 1,\r\n    No = 2,\r\n}\r\n*/",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/respond-invite",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"respond-invite"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "RoomsInteractions",
+					"item": [
+						{
+							"name": "GetMyRooms",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();\r",
+											"const roomId = jsonData?.data?.[0].id;\r",
+											"\r",
+											"if (!roomId) return;\r",
+											"\r",
+											"pm.collectionVariables.set(\"roomId\", roomId);\r",
+											"console.log(\"First RoomId saved as environment variables.\");"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://{{url}}:8080/api/room",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "CreateRoom",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();\r",
+											"const roomId = jsonData?.data;\r",
+											"if (!roomId) return;\r",
+											"\r",
+											"pm.collectionVariables.set(\"roomId\", roomId);\r",
+											"console.log(\"RoomId saved as environment variables.\");"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"gameId\": \"{{gameIdCounterStrike}}\",\r\n    \"name\": \"{{roomName}}\",\r\n    \"invitedUsersEmails\": []\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://{{url}}:8080/api/room",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "DeleteRoom",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/{{roomId}}",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"{{roomId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "PendingInvites",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/pending-invites",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"pending-invites"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GetJoinedRooms",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/joined",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"joined"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GetRoomParticipants",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/{{roomId}}/participants",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"{{roomId}}",
+										"participants"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "CanCreateRoom",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://{{url}}:8080/api/room/can-create/{{gameIdCounterStrike}}",
+									"protocol": "http",
+									"host": [
+										"{{url}}"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"room",
+										"can-create",
+										"{{gameIdCounterStrike}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Session",
+			"item": [
+				{
+					"name": "CreateSession",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"const sessionId = jsonData?.data?.id;\r",
+									"if (!sessionId) return;\r",
+									"\r",
+									"pm.collectionVariables.set(\"sessionId\", sessionId);\r",
+									"console.log(\"SessionId saved as environment variables.\");"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var currentUtcTime = new Date();\r",
+									"currentUtcTime.setHours(currentUtcTime.getHours() + 5);\r",
+									"var utcPlus5Hours = currentUtcTime.toISOString();\r",
+									"\r",
+									"currentUtcTime.setHours(currentUtcTime.getHours() + 1);\r",
+									"var utcPlus6Hours = currentUtcTime.toISOString();\r",
+									"\r",
+									"pm.environment.set(\"utcNowPlus5Hours\", utcPlus5Hours);\r",
+									"pm.environment.set(\"utcNowPlus6Hours\", utcPlus6Hours);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"roomId\": \"{{roomId}}\",\r\n    \"name\": \"Competitive match\",\r\n    \"startDate\": \"{{utcNowPlus5Hours}}\",\r\n    \"endDate\": \"{{utcNowPlus6Hours}}\"\r\n}\r\n\r\n/*\r\nname must be less than 50 characters\r\nstartDate must not be a valid DateTime and less than EndDate\r\nendDate must be a balid DateTime and greater than StartDate\r\n*/",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/session",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"session"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetSession",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{url}}:8080/api/session/{{sessionId}}",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"session",
+								"{{sessionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RespondInvite",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"sessionId\": \"{{sessionId}}\",\r\n    \"action\": 2\r\n}\r\n\r\n/*\r\n\"action\" is an enum:\r\n\r\npublic enum WillParticipateEnum : short\r\n{\r\n    Yes = 1,\r\n    No = 2,\r\n}\r\n*/",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/session/respond-invite",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"session",
+								"respond-invite"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetSessionsPreviews",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{url}}:8080/api/session?roomId={{roomId}}",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"session"
+							],
+							"query": [
+								{
+									"key": "roomId",
+									"value": "{{roomId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteSession",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://{{url}}:8080/api/session/{{sessionId}}",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"session",
+								"{{sessionId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Steam",
+			"item": [
+				{
+					"name": "GetNumberOfCurrentPlayersAsync",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{url}}:8080/api/steam/{{counterStrikeAppId}}",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"steam",
+								"{{counterStrikeAppId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetSteamReviews",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"appId\": {{counterStrikeAppId}},\r\n    \"cursor\": null\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/steam/reviews",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"steam",
+								"reviews"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "PUBLIC_STEAM_APIS",
+			"item": [
+				{
+					"name": "GetAppList/v2/",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.steampowered.com/ISteamApps/GetAppList/v2/",
+							"protocol": "https",
+							"host": [
+								"api",
+								"steampowered",
+								"com"
+							],
+							"path": [
+								"ISteamApps",
+								"GetAppList",
+								"v2",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AppDetails",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://store.steampowered.com/api/appdetails?appids={{counterStrikeAppId}}",
+							"protocol": "https",
+							"host": [
+								"store",
+								"steampowered",
+								"com"
+							],
+							"path": [
+								"api",
+								"appdetails"
+							],
+							"query": [
+								{
+									"key": "appids",
+									"value": "{{counterStrikeAppId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetNumberOfCurrentPlayers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid={{counterStrikeAppId}}",
+							"protocol": "https",
+							"host": [
+								"api",
+								"steampowered",
+								"com"
+							],
+							"path": [
+								"ISteamUserStats",
+								"GetNumberOfCurrentPlayers",
+								"v1",
+								""
+							],
+							"query": [
+								{
+									"key": "appid",
+									"value": "{{counterStrikeAppId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetReviews",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://store.steampowered.com/appreviews/{{counterStrikeAppId}}?filter=all&language=all&review_type=all&purchase_type=all&json=1",
+							"protocol": "https",
+							"host": [
+								"store",
+								"steampowered",
+								"com"
+							],
+							"path": [
+								"appreviews",
+								"{{counterStrikeAppId}}"
+							],
+							"query": [
+								{
+									"key": "filter",
+									"value": "all"
+								},
+								{
+									"key": "language",
+									"value": "all"
+								},
+								{
+									"key": "review_type",
+									"value": "all"
+								},
+								{
+									"key": "purchase_type",
+									"value": "all"
+								},
+								{
+									"key": "json",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Polls",
+			"item": [
+				{
+					"name": "CreatePoll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"const pollId = jsonData?.data?.id;\r",
+									"if (!pollId) return;\r",
+									"\r",
+									"pm.collectionVariables.set(\"pollId\", pollId);\r",
+									"console.log(\"PollId saved as environment variables.\");"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"sessionId\": \"{{sessionId}}\",\r\n    \"question\": \"Which tactic should we use in the next dungeon?\",\r\n    \"canUsersAddOptions\": false,\r\n    \"canUsersVoteMultipleOptions\": false,\r\n    \"durationInHours\": 10,\r\n    \"options\": [\r\n        \"Aggressive\",\r\n        \"Defensive\",\r\n        \"Neutral\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/poll",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"poll"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AnswerPoll",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"pollId\": \"{{pollId}}\",\r\n    \"pollOptionIds\": [\r\n        \"6390770a-e284-4cb8-8507-6a7af8e93c40\"\r\n    ]\r\n}\r\n\r\n/*\r\nIf the poll has been created with 'CanUsersVoteMultipleOptions' to false, you can pass only one optionId in the array\r\n*/",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{url}}:8080/api/poll",
+							"protocol": "http",
+							"host": [
+								"{{url}}"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"poll"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{accessToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "host.docker.internal",
+			"type": "string"
+		},
+		{
+			"key": "email",
+			"value": "test-email@host.com",
+			"type": "string"
+		},
+		{
+			"key": "password",
+			"value": "StrongPassword1234!@",
+			"type": "string"
+		},
+		{
+			"key": "username",
+			"value": "TestUsername",
+			"type": "string"
+		},
+		{
+			"key": "firstName",
+			"value": "TestFirstName",
+			"type": "string"
+		},
+		{
+			"key": "lastName",
+			"value": "TestLastName",
+			"type": "string"
+		},
+		{
+			"key": "accessToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refreshToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "roomId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "sessionId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "gameIdCounterStrike",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "counterStrikeAppId",
+			"value": "730",
+			"type": "string"
+		},
+		{
+			"key": "sessionName",
+			"value": "Test session name",
+			"type": "string"
+		},
+		{
+			"key": "roomName",
+			"value": "Test Room Name",
+			"type": "string"
+		},
+		{
+			"key": "utcNowPlus5Hours",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "utcNowPlus6Hours",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "pollId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,64 @@
+<ion-content class="ion-padding" color="dark" scrollY="false">
+  @if (authForm) {
+    <div class="login-container">
+      <div class="header">
+        <h1>{{ "USER.AUTH.WELCOME_FIRST_ROW" | translate }}</h1>
+        <h1>{{ "USER.AUTH.WELCOME_SECOND_ROW" | translate }}</h1>
+      </div>
+
+      <div class="form-container">
+        <div class="form-instruction">
+          <p>{{ "USER.AUTH.ENTER_INFORMATION" | translate }}</p>
+        </div>
+
+        <app-login-register
+          [authForm]="authForm"
+          [isSignUp]="isSignUp"
+          [isLoading]="isLoading()"
+          [isSuccessful]="isSuccessful()"
+          [hasUserInteracted]="hasUserInteracted()"
+          [applyShakeAnimation]="applyShakeAnimation()"
+          (onSubmit)="onSubmit($event)"
+        />
+
+        <!-- @if (!isSignUp) {
+          <div class="divider">
+            <span>{{ "USER.AUTH.OR" | translate }}</span>
+          </div>
+
+          <div class="social-login">
+            <ion-button
+              (click)="loginWithGoogle()"
+              (keydown)="loginWithGoogle()"
+            >
+              <ion-icon src="assets/icons/google.svg"></ion-icon>
+              <span>{{ "USER.AUTH.LOGIN_WITH_GOOGLE" | translate }}</span>
+            </ion-button>
+
+            <ion-button (click)="loginWithApple()" (keydown)="loginWithApple()">
+              <ion-icon name="logo-apple" style="fill: #ffffff"></ion-icon>
+              <span>{{ "USER.AUTH.LOGIN_WITH_APPLE" | translate }}</span>
+            </ion-button>
+          </div>
+        } -->
+
+        <div style="flex-grow: 1"></div>
+
+        <div class="signup-prompt">
+          <p class="login-signup">
+            {{
+              isSignUp
+                ? ("USER.AUTH.ALREADY_HAVE_ACCOUNT" | translate)
+                : ("USER.AUTH.DONT_HAVE_ACCOUNT" | translate)
+            }}
+            <a (click)="toggleSignUp()">{{
+              isSignUp
+                ? ("USER.AUTH.LOGIN" | translate)
+                : ("USER.AUTH.SIGNUP" | translate)
+            }}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</ion-content>

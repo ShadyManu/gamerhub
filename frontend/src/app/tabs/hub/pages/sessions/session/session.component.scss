@@ -1,0 +1,114 @@
+.session-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+  height: auto;
+  min-height: 100%;
+  max-height: 100%;
+}
+
+.participants-container, .live-conversation-container, .gallery-container, .polls-container {
+  width: 100%;
+}
+
+.avatar-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  overflow: auto;
+  height: auto;
+  min-width: 100%;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+
+.participant-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+span {
+  max-width: 5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.75rem;
+}
+
+ion-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.host-label {
+  border: 0.125rem solid green;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.625rem;
+}
+
+h3 {
+  width: 100%;
+}
+
+.card-host-preview {
+  height: 4.5rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+
+  background-color: rgba(35, 34, 35, 0.84);
+  border: 1.73px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  box-sizing: border-box;
+}
+
+.gallery-container {
+  height: 8rem;
+}
+
+.polls {
+  min-width: 100%;
+  max-width: 100%;
+  height: 15rem;
+}
+
+.polls-container {
+  flex-direction: row;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-content {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  top: 0;
+  left: 0;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+
+  background-color: rgb(18, 18, 18);
+  background-color: rgba(18, 18, 18, 0.8);
+}
+
+.full-image {
+  min-width: 100%;
+  max-width: 100%;
+  max-height: 80%;
+  object-fit: cover;
+  object-position: center;
+}
+
+swiper-slide {
+  width: 100%;
+  min-width: 100%;
+}
+

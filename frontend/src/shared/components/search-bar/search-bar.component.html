@@ -1,0 +1,13 @@
+<div>
+  <ion-searchbar
+    show-clear-button="focus"
+    [debounce]="600"
+    (ionInput)="handleInput($event)"
+    (ionClear)="handleClear()"
+    mode="ios"
+    [value]="_searchValue"
+    [placeholder]="searchPlaceholder()"
+    class="custom"
+    type="text"
+  />
+</div>

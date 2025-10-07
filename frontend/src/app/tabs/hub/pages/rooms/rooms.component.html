@@ -1,0 +1,93 @@
+<ion-content
+  color="dark"
+  class="ion-padding room-page"
+  style="padding-bottom: 0"
+>
+  <div class="rooms-container">
+    <ion-refresher
+      slot="fixed"
+      (ionRefresh)="refreshPage($event)"
+      [mode]="'ios'"
+      pullFactor="0.3"
+      pullMin="40"
+    >
+      <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+    <h3 size="medium">
+      {{ "HUB.ROOMS.TITLE" | translate }}
+    </h3>
+    @if (isPageLoading()) {
+      <app-spinner />
+    } @else {
+      @if (pendingInvites()) {
+        <app-pending-invites
+          [pendingInvites]="pendingInvites()!"
+          (acceptInvite)="onAcceptInvite($event)"
+          (declineInvite)="onDeclineInvite($event)"
+        />
+      }
+
+      <div>
+        <h3 size="medium" style="margin-top: 0">
+          {{ "HUB.ROOMS.YOUR_GAME_ROOMS" | translate }}
+        </h3>
+        @if (hubStore.createdRoomPreviews().length > 0) {
+          <swiper-container slides-per-view="1" pagination="true">
+            @for (room of hubStore.createdRoomPreviews(); track room.id) {
+              <swiper-slide>
+                <app-room-preview
+                  [roomPreview]="room"
+                  [isVerticalLayout]="true"
+                  (onEditButtonClick)="openEditRoomModal($event)"
+                  (onJoinButtonClick)="joinRoom($event)"
+                />
+              </swiper-slide>
+            }
+          </swiper-container>
+        } @else {
+          <span class="no-rooms-text">
+            {{ "HUB.ROOMS.NO_CREATED_ROOMS" | translate }}
+          </span>
+        }
+      </div>
+
+      <ion-modal
+        #modal
+        [isOpen]="hubStore.isEditModalOpen()"
+        [mode]="'ios'"
+        [presentingElement]="presentingElement"
+        [keepContentsMounted]="false"
+        (didDismiss)="hubStore.closeEditModal()"
+      >
+        <ng-template>
+          <ion-content [scrollX]="false" [scrollY]="false">
+            <app-edit-room [roomPreview]="roomToEdit()" />
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+
+      <div>
+        <h3 size="medium" style="margin-top: 0">
+          {{ "HUB.ROOMS.JOINED_GAME_ROOMS" | translate }}
+        </h3>
+        @if (hubStore.joinedRoomPreviews().length > 0) {
+          @for (
+            joinedRoom of hubStore.joinedRoomPreviews();
+            track joinedRoom.id
+          ) {
+            <app-room-preview
+              [roomPreview]="joinedRoom"
+              [isVerticalLayout]="false"
+              (onJoinButtonClick)="joinRoom($event)"
+              (onLeaveButtonClick)="leaveRoom($event)"
+            />
+          }
+        } @else {
+          <span class="no-rooms-text">
+            {{ "HUB.ROOMS.NO_JOINED_ROOMS" | translate }}
+          </span>
+        }
+      </div>
+    }
+  </div>
+</ion-content>

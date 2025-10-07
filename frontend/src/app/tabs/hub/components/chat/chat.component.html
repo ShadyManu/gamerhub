@@ -1,0 +1,128 @@
+<ion-content [scrollX]="false" [scrollY]="false">
+  <div class="chat-container ion-padding">
+    <div class="chat-header">
+      <h3>
+        {{ "HUB.SESSIONS.SESSION.LIVE_CHAT" | translate }}
+      </h3>
+    </div>
+    <div class="chat-content" #scrollContainer>
+      @for (message of hubStore.messages(); track $index) {
+        <div
+          class="message"
+          [class.me]="message.isMe"
+          [class.other]="!message.isMe"
+          almostVisible
+          (visibilityChange)="
+            onMessageVisibilityChange($event, message.timestamp, message.isRead)
+          "
+        >
+          <div class="message-content">
+            @if (!message.isMe) {
+              <ion-avatar>
+                <img [alt]="$index" [src]="message.profilePicture" />
+              </ion-avatar>
+            }
+
+            <p
+              class="message-text-only"
+              [class.me]="message.isMe"
+              [class.other]="!message.isMe"
+            >
+              <!-- Display file if available -->
+              @if (message.pictureUrl) {
+                <div class="message-file">
+                  <img
+                    [src]="message.pictureUrl"
+                    [alt]="message.timestamp"
+                    class="message-image"
+                  />
+                </div>
+              }
+              {{ message.messageText }}
+            </p>
+            @if (message.isMe) {
+              <ion-avatar>
+                <img [alt]="$index" [src]="message.profilePicture" />
+              </ion-avatar>
+            }
+          </div>
+          <div class="message-time">
+            {{ message.timestamp | localDate: "shortTime" }}
+          </div>
+        </div>
+      }
+
+      @if (hubStore.unreadMessages()) {
+        <ion-icon
+          class="scroll-to-bottom"
+          name="chevron-down-outline"
+          (click)="scrollToBottom(true)"
+          (keydown)="scrollToBottom(true)"
+        />
+      }
+    </div>
+    <div class="input-container">
+      @if (formData || sessionFileResource()) {
+        <div>
+          <div class="image-container">
+            <img
+              class="preview-picture"
+              [src]="sessionFileResource()?.url"
+              alt="test"
+              (load)="isPictureLoading.set(false)"
+            />
+            @if (sessionFileResource()) {
+              <ion-icon
+                name="close-outline"
+                class="close-icon"
+                (click)="removeImage()"
+                (keydown)="removeImage()"
+              />
+            }
+          </div>
+          @if (isPictureLoading()) {
+            <ion-progress-bar
+              type="indeterminate"
+              color="tertiary"
+              style="height: 0.063rem"
+            />
+          }
+        </div>
+      }
+      <textarea
+        #message
+        [maxLength]="500"
+        [placeholder]="'HUB.SESSIONS.SESSION.INPUT_PLACEHOLDER' | translate"
+        [value]="''"
+        (keyup)="resizeTextarea(message)"
+      >
+      </textarea>
+      <div class="input-icons">
+        <ion-icon
+          name="image-outline"
+          (click)="triggerFileInput()"
+          (keydown)="triggerFileInput()"
+        />
+        <input
+          #fileInput
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          style="display: none"
+        />
+        <ion-icon
+          name="send-outline"
+          (click)="sendMessage(message.value, message)"
+          (keydown)="sendMessage(message.value, message)"
+          [style.opacity]="
+            (message.value && message.value.length < 500) ||
+            sessionFileResource() ||
+            !disableSendButton()
+              ? 1
+              : 0.3
+          "
+        />
+      </div>
+    </div>
+  </div>
+</ion-content>

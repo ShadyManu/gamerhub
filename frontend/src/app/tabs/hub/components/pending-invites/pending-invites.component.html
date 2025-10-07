@@ -1,0 +1,24 @@
+<ion-accordion-group expand="inset" [disabled]="pendingInvites().length === 0">
+  <ion-accordion value="first">
+    <ion-item slot="header" color="light">
+      <ion-label
+        >{{ "HUB.ROOMS.PENDING_INVITES" | translate }} ({{
+          pendingInvites().length
+        }})</ion-label
+      >
+    </ion-item>
+    @for (invite of pendingInvites(); track $index) {
+      <div
+        class="ion-padding invite-card-host"
+        slot="content"
+        [class.removing]="invite.isRemoving"
+      >
+        <app-invite-card
+          [pendingInvite]="invite"
+          (acceptInvite)="acceptInvite.emit($event)"
+          (declineInvite)="declineInvite.emit($event)"
+        />
+      </div>
+    }
+  </ion-accordion>
+</ion-accordion-group>

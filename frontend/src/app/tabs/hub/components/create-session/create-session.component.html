@@ -1,0 +1,48 @@
+<div class="create-session-container" [formGroup]="createSessionForm">
+  <h2>{{ "HUB.SESSIONS.CREATE_SESSION_TITLE" | translate }}</h2>
+  <div>
+    <ion-list [inset]="true">
+      <ion-item>
+        <ion-input
+          #name
+          type="text"
+          formControlName="name"
+          [minlength]="0"
+          [maxlength]="MAX_NAME_LENGTH"
+          [placeholder]="
+            'HUB.SESSIONS.CREATE_SESSION_NAME_PLACEHOLDER' | translate
+          "
+          [style.opacity]="name.value ? 1 : 0.5"
+        />
+      </ion-item>
+    </ion-list>
+  </div>
+  <h4 position="floating">
+    {{ "HUB.SESSIONS.CREATE_SESSION_START_DATE" | translate }}
+  </h4>
+  <ion-datetime
+    formControlName="startDate"
+    preferWheel="true"
+    [min]="today"
+    [max]="maxEndDate().toLocaleString()"
+  />
+  <h4 position="floating">
+    {{ "HUB.SESSIONS.CREATE_SESSION_END_DATE" | translate }}
+  </h4>
+  <ion-datetime
+    formControlName="endDate"
+    preferWheel="true"
+    [min]="minEndDate()"
+    [max]="maxEndDate().toLocaleString()"
+  />
+  <div style="display: flex; flex-grow: 1"></div>
+  <ion-button
+    expand="block"
+    color="tertiary"
+    (click)="onSubmit()"
+    (keydown)="onSubmit()"
+    [disabled]="createSessionForm.invalid"
+    [style.opacity]="createSessionForm.invalid ? 0.3 : 1"
+    >{{ "HUB.SESSIONS.CREATE_SESSION_BUTTON" | translate }}</ion-button
+  >
+</div>

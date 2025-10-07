@@ -1,0 +1,17 @@
+@if (hubStore.lastMessage()) {
+  <div class="preview-chat">
+    <ion-avatar>
+      <img
+        [alt]="hubStore.lastMessage()?.username"
+        [src]="hubStore.lastMessage()?.profilePicture"
+      />
+    </ion-avatar>
+    @if (hubStore.lastMessage()?.pictureUrl) {
+      {{ "HUB.SESSIONS.SESSION.PICTURE_PREVIEW" | translate }}
+    } @else {
+      {{ hubStore.lastMessage()?.messageText }}
+    }
+  </div>
+} @else {
+  <span>{{ "HUB.SESSIONS.SESSION.NO_MESSAGES" | translate }}</span>
+}

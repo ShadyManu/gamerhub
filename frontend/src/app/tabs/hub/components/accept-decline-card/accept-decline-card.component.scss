@@ -1,0 +1,44 @@
+.second-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+
+ion-button {
+  --background: transparent;
+  --border-style: solid;
+  flex-grow: 1;
+}
+
+ion-button.accept-button:active, ion-button.decline-button:active {
+  color: #000000;
+}
+
+ion-button.accept-button {
+  color: #65CF58;
+
+  --background-hover: #7DE078;
+  --background-activated: #5AC94D;
+  --background-focused: #6CD85F;
+  --border-color: #65CF58;
+}
+
+ion-button.decline-button {
+  color: #EA2727;
+
+  --background-hover: #FF4D4D;
+  --background-activated: #D92020;
+  --background-focused: #E03B3B;
+  --border-color: #EA2727;
+}
+
+ion-button.join-button {
+  color: #6E6E6E;
+
+  --background-hover: #A0A0A0;
+  --background-activated: #8C8C8C;
+  --background-focused: #B0B0B0;
+  --border-color: #6E6E6E;
+}

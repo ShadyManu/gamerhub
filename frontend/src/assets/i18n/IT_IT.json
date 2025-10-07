@@ -1,0 +1,202 @@
+{
+  "TABS": {
+    "HOME": "Home",
+    "HUB": "Hub",
+    "PROFILE": "Profilo"
+  },
+  "HOME": {
+    "SEARCH_GAME": {
+      "TITLE": "Trova il tuo prossimo gioco",
+      "INPUT_PLACEHOLDER": "Cerca un gioco..."
+    },
+    "GAME_DETAILS": {
+      "VISIT_WEBSITE": "Visita il sito web",
+      "REVIEWS": "Recensioni",
+      "DEVELOPERS": "Sviluppatori",
+      "PUBLISHERS": "Editori",
+      "RELEASED": "Rilasciato",
+      "RELEASE": "Rilascio",
+      "DESCRIPTION_BUTTON": "Descrizione",
+      "REVIEWS_BUTTON": "Recensioni",
+      "HUB_BUTTON": "Hub",
+      "PLAYERS_ONLINE": "giocatori online",
+      "NO_REVIEWS_YET": "Nessuna recensione disponibile",
+      "PLAYED": "giocato",
+      "NEW_ROOM_INPUT_PLACEHOLDER": "nome stanza",
+      "NEW_ROOM_CREATE_NEW_ROOM": "Crea una nuova stanza",
+      "NEW_ROOM_USERNAME_PLACEHOLDER": "nome utente",
+      "NEW_ROOM_INVITE_PLAYERS": "Invita giocatori",
+      "NEW_ROOM_CREATE_BUTTON": "Crea",
+      "NEW_ROOM_CREATED_BUTTON": "Creata",
+      "NEW_ROOM_ERROR_BUTTON": "Errore",
+      "NEW_ROOM_ALREADY_CREATED": "Hai già creato una stanza per questo gioco"
+    }
+  },
+  "HUB": {
+    "ROOMS": {
+      "TITLE": "Stanze",
+      "PENDING_INVITES": "Inviti in sospeso",
+      "INVITED_BY": "Invitato da",
+      "ACCEPT_BUTTON": "Accetta",
+      "DECLINE_BUTTON": "Rifiuta",
+      "LEAVE_BUTTON": "Esci",
+      "DELETE_BUTTON": "Elimina",
+      "JOIN_BUTTON": "Unisciti",
+      "YOUR_GAME_ROOMS": "Le tue stanze di gioco",
+      "NO_CREATED_ROOMS": "Non hai ancora creato stanze. Vai alla Home, cerca un gioco, aprilo e crea una stanza dal pulsante 'Hub'.",
+      "JOINED_GAME_ROOMS": "Stanze di gioco a cui ti sei unito",
+      "NO_JOINED_ROOMS": "Non ti sei ancora unito a nessuna stanza. Per unirti alle stanze di altri, devi essere invitato dal proprietario.",
+      "SESSIONS_AVAILABLE": "Sessioni",
+      "EDIT_ROOM_NAME": "Nome della stanza:",
+      "EDIT_ROOM_PENDING": "Inviti in sospeso:",
+      "EDIT_ROOM_PARTICIPANTS": "Partecipanti:",
+      "EDIT_ROOM_ADD_PLAYER": "Aggiungi giocatore",
+      "EDIT_ROOM_SAVE": "Salva",
+      "EDIT_ROOM_DELETE_ROOM": "Elimina stanza"
+    },
+    "SESSIONS": {
+      "TITLE": "Sessioni",
+      "NO_SESSIONS": "Nessuna sessione disponibile, prova a crearne una",
+      "PARTICIPANTS": "partecipanti",
+      "CREATE_SESSION_TITLE": "Crea una nuova sessione",
+      "CREATE_SESSION_NAME": "Nome della sessione",
+      "CREATE_SESSION_NAME_PLACEHOLDER": "nome sessione",
+      "CREATE_SESSION_START_DATE": "Data di inizio",
+      "CREATE_SESSION_END_DATE": "Data di fine",
+      "CREATE_SESSION_BUTTON": "Crea sessione",
+      "SESSION": {
+        "PARTICIPANTS": "Partecipanti",
+        "HOST": "Host",
+        "LIVE_CONVERSATION": "Conversazione live",
+        "LIVE_CHAT": "Chat live",
+        "NO_MESSAGES": "Nessun messaggio disponibile",
+        "INPUT_PLACEHOLDER": "Scrivi un messaggio...",
+        "GALLERY": "Galleria",
+        "POLLS": "Sondaggi",
+        "CREATE_POLL_TITLE": "Create un sondaggio",
+        "CREATE_POLL_CLOSE": "Chiudi",
+        "CREATE_POLL_QUESTION_LABEL": "Domanda",
+        "CREATE_POLL_QUESTION_PLACEHOLDER": "Scrivi la tua domanda...",
+        "CREATE_POLL_OPTION_LABEL": "Aggiungi opzioni al sondaggio",
+        "CREATE_POLL_OPTION_PLACEHOLDER": "Scrivi l'opzione...",
+        "CREATE_POLL_DURATION_LABEL": "Durata",
+        "CREATE_POLL_DURATION_PLACEHOLDER": "(ore)",
+        "CREATE_POLL_BUTTON": "Crea sondaggio",
+        "PICTURE_PREVIEW": "[immagine]",
+        "VOTE": "Vota"
+      }
+    }
+  },
+  "USER": {
+    "AUTH": {
+      "WELCOME_FIRST_ROW": "BENVENUTO SU",
+      "WELCOME_SECOND_ROW": "GAMER HUB",
+      "ENTER_INFORMATION": "Inserisci le tue informazioni",
+      "USERNAME_PLACEHOLDER": "nome utente",
+      "USERNAME_HELPER": "deve essere tra 3 e 20 caratteri, senza spazi",
+      "FIRST_NAME_PLACEHOLDER": "nome",
+      "LAST_NAME_PLACEHOLDER": "cognome",
+      "IDENTIFIER_PLACEHOLDER": "email o nome utente",
+      "EMAIL_PLACEHOLDER": "email",
+      "PASSWORD_PLACEHOLDER": "password",
+      "PASSWORD_HELPER": "deve contenere tra 8 e 50 caratteri, una lettera maiuscola, una minuscola, un numero e un carattere speciale",
+      "LOGIN": "Accedi",
+      "SIGNUP": "Registrati",
+      "OR": "oppure",
+      "LOGIN_WITH_GOOGLE": "GOOGLE",
+      "LOGIN_WITH_APPLE": "APPLE",
+      "DONT_HAVE_ACCOUNT": "Non hai un account?",
+      "ALREADY_HAVE_ACCOUNT": "Hai già un account?",
+      "FORM": {
+        "PASSWORD_ERRORS": {
+          "MINLENGTH": "Almeno 8 caratteri",
+          "ONENUMBER": "Almeno un numero",
+          "ONEUPPERCASELOWERCASE": "Almeno una lettera maiuscola e una minuscola",
+          "ONESPECIALCHARACTER": "Almeno un carattere speciale"
+        }
+      }
+    },
+    "PROFILE": {
+      "PROFILE_AND_SETTINGS": "Profilo e Impostazioni",
+      "EDIT_PROFILE": "Modifica Profilo",
+      "MANAGE_ACCOUNT": "Gestisci Account",
+      "EMAIL": "Email",
+      "FIRST_NAME": "Nome*",
+      "LAST_NAME": "Cognome*",
+      "USERNAME": "Nome utente*",
+      "OLD_PASSWORD": "Vecchia Password*",
+      "NEW_PASSWORD": "Nuova Password",
+      "CONFIRM_PASSWORD": "Conferma Password",
+      "LANGUAGE": "Lingua",
+      "UPDATE_PROFILE": "Aggiorna Profilo",
+      "PROFILE_UPDATED": "Profilo Aggiornato",
+      "DELETE_PROFILE": "Cancella Profilo",
+      "HELP_CENTER": "Centro Assistenza",
+      "FEEDBACK_1": "Il tuo feedback è importante per me.",
+      "FEEDBACK_2": "Per favore, fammi sapere come posso migliorare l'app.",
+      "FEEDBACK_TITLE_PLACEHOLDER": "titolo",
+      "FEEDBACK_MESSAGE_PLACEHOLDER": "messaggio",
+      "FEEDBACK_SEND": "Invia",
+      "FEEDBACK_SENT": "Feedback inviato",
+      "PRIVACY_POLICY": "Politica sulla Privacy",
+      "LOGOUT": "Esci"
+    }
+  },
+  "COMMON": {
+    "NONE": "Nessuno",
+    "TODAY": "Oggi"
+  },
+  "PRIVACY_POLICY": {
+    "TITLE": "Informativa sulla Privacy",
+    "LAST_UPDATED": "Ultimo aggiornamento: 24/03/2025",
+    "INTRO": "Grazie per aver utilizzato GamerHub. La tua privacy è importante per noi. Questa Informativa sulla Privacy spiega come raccogliamo, utilizziamo, divulghiamo e proteggiamo le tue informazioni quando usi la nostra applicazione.",
+    "01_TITLE": "Informazioni che Raccogliamo",
+    "01_1_TITLE": "Raccogliamo i seguenti tipi di informazioni:",
+    "01_1_PROFILE": "Informazioni del Profilo: Quando crei un account, raccogliamo il tuo nome utente, nome, cognome, indirizzo email, password, immagine del profilo e lingua preferita.",
+    "01_1_ROOM_SESSION": "Dati di Stanze e Sessioni: Quando crei o ti unisci a stanze e sessioni, raccogliamo i nomi delle stanze, i dettagli delle sessioni e gli utenti che inviti.",
+    "01_1_POLLS_MEDIA": "Sondaggi e Media: Quando partecipi a una sessione, raccogliamo i sondaggi che crei o a cui rispondi e qualsiasi file multimediale che carichi.",
+    "01_2_TITLE": "Informazioni Raccolte Automaticamente",
+    "01_2_GAME_DATA": "Dati di Gioco: Quando cerchi giochi su Steam, raccogliamo informazioni relative a quei giochi, inclusi il numero di giocatori online e i dettagli del gioco.",
+    "01_2_USAGE_DATA": "Dati di Utilizzo: Raccogliamo informazioni su come interagisci con l'app, come la partecipazione alle stanze e l'attività nella chat.",
+
+    "02_TITLE": "Come Utilizziamo le Tue Informazioni",
+    "02_USE": "Utilizziamo le informazioni raccolte per:",
+    "02_LIST": [
+      "Fornire, gestire e migliorare l'app.",
+      "Consentire agli utenti di cercare giochi e visualizzare statistiche sui giocatori online.",
+      "Consentire agli utenti di creare e gestire stanze e sessioni.",
+      "Facilitare la chat in tempo reale, i sondaggi e la condivisione di file multimediali.",
+      "Personalizzare l'esperienza utente e le preferenze.",
+      "Mantenere la sicurezza e prevenire frodi."
+    ],
+
+    "03_TITLE": "Come Condividiamo le Tue Informazioni",
+    "03_INTRO": "Non vendiamo i tuoi dati personali. Tuttavia, potremmo condividere le tue informazioni nelle seguenti circostanze:",
+    "03_LIST": {
+      "USERS": "Con Altri Utenti: Il tuo nome utente, l'immagine del profilo e le interazioni all'interno di stanze e sessioni possono essere visibili ad altri utenti.",
+      "SERVICES": "Con Fornitori di Servizi: Potremmo condividere le informazioni necessarie con servizi di terze parti che ci aiutano a gestire l'app, come provider di hosting e database.",
+      "LEGAL": "Per Motivi Legali: Se richiesto dalla legge o per proteggere la sicurezza e l'integrità della piattaforma."
+    },
+
+    "04_TITLE": "Archiviazione e Sicurezza dei Dati",
+    "04_SECURITY": "Adottiamo misure di sicurezza adeguate per proteggere i tuoi dati. Tuttavia, nessun servizio online può garantire una sicurezza al 100%. I tuoi dati sono archiviati in modo sicuro sui nostri server e non vengono condivisi con terze parti non autorizzate.",
+
+    "05_TITLE": "I Tuoi Diritti e Scelte",
+    "05_LIST": [
+      "Puoi aggiornare le informazioni del tuo profilo in qualsiasi momento.",
+      "Puoi eliminare il tuo account su richiesta."
+    ],
+
+    "06_TITLE": "Servizi di Terze Parti",
+    "06_NOTICE": "La nostra app si integra con servizi esterni come Steam per ottenere dati sui giochi. Ti invitiamo a consultare separatamente le loro informative sulla privacy. Non condividiamo i tuoi dati personali con questi servizi.",
+
+    "07_TITLE": "Modifiche a Questa Informativa",
+    "07_NOTICE": "Potremmo aggiornare periodicamente questa Informativa sulla Privacy. Eventuali modifiche verranno pubblicate all'interno dell'app e l'uso continuato dell'app costituirà accettazione dell'informativa aggiornata. In alto alla pagina troverai la data dell'ultimo aggiornamento.",
+
+    "08_TITLE": "Contattaci",
+    "08_NOTICE": "Se hai domande su questa Informativa sulla Privacy, puoi contattarci accedendo al tuo profilo e cliccando sul pulsante 'Centro Assistenza'.",
+    "08_EMAIL": "gamerhub@gmail.com",
+
+    "FOOTER": "Utilizzando GamerHub, accetti i termini di questa Informativa sulla Privacy."
+  }
+}

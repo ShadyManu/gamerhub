@@ -1,0 +1,38 @@
+<ion-content
+  [scrollX]="false"
+  [scrollY]="false"
+  color="dark"
+  class="ion-padding feedback-page"
+>
+  <p style="margin-bottom: 0.5rem">
+    {{ "USER.PROFILE.FEEDBACK_1" | translate }}
+  </p>
+  <p style="margin-top: 0">{{ "USER.PROFILE.FEEDBACK_2" | translate }}</p>
+  <form (submit)="onSubmitFeedback()" [formGroup]="feedbackForm">
+    <ion-item>
+      <ion-input
+        #title
+        formControlName="title"
+        [placeholder]="'USER.PROFILE.FEEDBACK_TITLE_PLACEHOLDER' | translate"
+        [min]="MIN_TITLE_LENGTH"
+        [max]="MAX_TITLE_LENGTH"
+      />
+    </ion-item>
+    <ion-textarea
+      #message
+      formControlName="message"
+      [placeholder]="'USER.PROFILE.FEEDBACK_MESSAGE_PLACEHOLDER' | translate"
+    />
+    <ion-button
+      [disabled]="feedbackForm.invalid || isFeedbackSent()"
+      expand="block"
+      type="submit"
+      [color]="isFeedbackSent() ? 'success' : 'tertiary'"
+      >{{
+        isFeedbackSent()
+          ? ("USER.PROFILE.FEEDBACK_SENT" | translate)
+          : ("USER.PROFILE.FEEDBACK_SEND" | translate)
+      }}</ion-button
+    >
+  </form>
+</ion-content>

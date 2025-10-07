@@ -1,0 +1,71 @@
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <h1>{{ "PRIVACY_POLICY.TITLE" | translate }}</h1>
+      <ion-note>{{ "PRIVACY_POLICY.LAST_UPDATED" | translate }}</ion-note>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>{{ "PRIVACY_POLICY.INTRO" | translate }}</p>
+
+      <br />
+      <h2>{{ "PRIVACY_POLICY.01_TITLE" | translate }}</h2>
+      <h4>{{ "PRIVACY_POLICY.01_1_TITLE" | translate }}</h4>
+      <ul>
+        <li>{{ "PRIVACY_POLICY.01_1_PROFILE" | translate }}</li>
+        <li>{{ "PRIVACY_POLICY.01_1_ROOM_SESSION" | translate }}</li>
+        <li>{{ "PRIVACY_POLICY.01_1_POLLS_MEDIA" | translate }}</li>
+      </ul>
+
+      <h4>{{ "PRIVACY_POLICY.01_2_TITLE" | translate }}</h4>
+      <ul>
+        <li>{{ "PRIVACY_POLICY.01_2_GAME_DATA" | translate }}</li>
+        <li>{{ "PRIVACY_POLICY.01_2_USAGE_DATA" | translate }}</li>
+      </ul>
+
+      <br />
+      <h2>{{ "PRIVACY_POLICY.02_TITLE" | translate }}</h2>
+      <h4>{{ "PRIVACY_POLICY.02_USE" | translate }}</h4>
+      <ul>
+        <li *ngFor="let item of 'PRIVACY_POLICY.02_LIST' | translate">
+          {{ item }}
+        </li>
+      </ul>
+
+      <br />
+      <h2>{{ "PRIVACY_POLICY.03_TITLE" | translate }}</h2>
+      <h4>{{ "PRIVACY_POLICY.03_INTRO" | translate }}</h4>
+      <ul>
+        <li>{{ "PRIVACY_POLICY.03_LIST.USERS" | translate }}</li>
+        <li>{{ "PRIVACY_POLICY.03_LIST.SERVICES" | translate }}</li>
+        <li>{{ "PRIVACY_POLICY.03_LIST.LEGAL" | translate }}</li>
+      </ul>
+
+      <br />
+      <h2>{{ "PRIVACY_POLICY.04_TITLE" | translate }}</h2>
+      <h4>{{ "PRIVACY_POLICY.04_SECURITY" | translate }}</h4>
+
+      <h3>{{ "PRIVACY_POLICY.05_TITLE" | translate }}</h3>
+      <ul>
+        <li *ngFor="let item of 'PRIVACY_POLICY.05_LIST' | translate">
+          {{ item }}
+        </li>
+      </ul>
+
+      <br />
+      <h2>{{ "PRIVACY_POLICY.06_TITLE" | translate }}</h2>
+      <p>{{ "PRIVACY_POLICY.06_NOTICE" | translate }}</p>
+
+      <br />
+      <h2>{{ "PRIVACY_POLICY.07_TITLE" | translate }}</h2>
+      <p>{{ "PRIVACY_POLICY.07_NOTICE" | translate }}</p>
+
+      <br />
+      <h2>{{ "PRIVACY_POLICY.08_TITLE" | translate }}</h2>
+      <p>{{ "PRIVACY_POLICY.08_NOTICE" | translate }}</p>
+
+      <br />
+      <ion-note>{{ "PRIVACY_POLICY.FOOTER" | translate }}</ion-note>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

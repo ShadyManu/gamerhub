@@ -1,0 +1,33 @@
+<div class="icon-container">
+  @for (icon of icons(); track $index) {
+    <div
+      class="icon-item"
+      [ngClass]="{
+        'icon-selected': icon.id === _selectedIcon?.id,
+        'icon-default': icon.id !== _selectedIcon?.id,
+      }"
+      (click)="onIconClick(icon)"
+      (keydown)="onIconClick(icon)"
+      (keypress)="onIconClick(icon)"
+      (keyup)="onIconClick(icon)"
+    >
+      <ion-icon
+        [name]="icon.icon"
+        [size]="'large'"
+        class="icon-image"
+        [ngClass]="{ 'icon-image-selected': icon.id === _selectedIcon?.id }"
+        [style.opacity]="icon.isDisabled() ? 0.2 : 1"
+      />
+      <p
+        class="icon-text"
+        [ngClass]="{
+          'icon-text-hidden': icon.id !== _selectedIcon?.id,
+          'icon-text-visible': icon.id === _selectedIcon?.id,
+        }"
+        [style.color]="icon.styleColor"
+      >
+        {{ icon.key | translate }}
+      </p>
+    </div>
+  }
+</div>

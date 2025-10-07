@@ -1,0 +1,95 @@
+version: "3.4"
+
+services:
+  web:
+    image: ${DOCKER_REGISTRY-}web
+    container_name: web
+    build:
+      context: .
+      dockerfile: src/Web/Dockerfile
+    depends_on:
+      - db
+      - mongo
+      - keycloak
+      - azurite
+      - seq
+    ports:
+      - "8080:8080"
+    networks:
+      - myapp
+
+  db:
+    image: "mcr.microsoft.com/mssql/server"
+    user: root
+    environment:
+      SA_PASSWORD: "Password123!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - db-data:/var/opt/mssql
+    networks:
+      - myapp
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - myapp
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    platform: linux/amd64
+    container_name: Keycloak
+    command: start-dev --import-realm
+    volumes:
+      - ./.containers/identity:/opt/keycloak/data
+      - ./keycloak/realms:/opt/keycloak/data/import:ro
+      - ./keycloak/drivers:/opt/keycloak/providers:ro
+    depends_on:
+      - db
+    ports:
+      - "18080:8080"
+    networks:
+      - myapp
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    container_name: azurite
+    ports:
+      - "10000:10000" # Blob Storage
+      - "10001:10001" # Queue Storage
+      - "10002:10002" # Table Storage
+    volumes:
+      - azurite-data:/data
+    networks:
+      - myapp
+    command: "azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0"
+
+  seq:
+    image: datalust/seq:latest
+    container_name: seq
+    ports:
+      - "5341:5341" # For log ingestion
+      - "80:80" # For WEB UI
+    environment:
+      - ACCEPT_EULA=Y
+      - SEQ_FIRSTRUN_ADMINPASSWORD=ChangeMe123!
+    volumes:
+      - seq-data:/data
+    networks:
+      - myapp
+
+volumes:
+  db-data:
+  mongo-data:
+  azurite-data:
+  seq-data:
+
+networks:
+  myapp:
+    driver: bridge

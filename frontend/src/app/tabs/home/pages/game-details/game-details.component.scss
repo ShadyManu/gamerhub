@@ -1,0 +1,136 @@
+.game-details-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.buttons-container, .description-reviews {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.buttons-container {
+  width: 100%;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+
+  ion-button {
+    color: #ffffff;
+    width: 45%;
+    border: none;
+    border-radius: 10px;
+  }
+
+  ion-button.active {
+    background-image: linear-gradient(to right, #6447f1, #a874fc);
+  }
+}
+
+.description-reviews {
+  flex-grow: 1;
+  justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1rem;
+  overflow: auto;
+  line-height: 1.25rem;
+}
+.review-description {
+  flex-grow: 1;
+  line-height: 1.25rem;
+  overflow: auto;
+}
+.online-count-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.online-count {
+  height: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: #cfcdd1;
+
+  border: 2px solid transparent;
+  background: linear-gradient(to bottom, #340e4b, #07020b) border-box, linear-gradient(to bottom, #340e4b, #07020b);
+  mask-composite: exclude;
+  border-radius: 1.25rem;
+}
+
+.online-count ion-icon.refresh-icon {
+  font-size: 1rem;
+  padding: 0.25rem;
+  position: relative;
+  z-index: 1;
+
+  transform: rotate(0deg);
+  transition: transform 0.3s ease-out;
+}
+
+ion-icon.refresh-icon {
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #3b603b, #2a224a) border-box;
+
+  margin-right: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.online-count ion-icon.icon-loading {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.online-indicator {
+  color: #4caf50;
+  margin-right: 0.5rem;
+  margin-left: 0.5rem;
+  animation: pulse 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0.8;
+  }
+}
+.status-indicator {
+  border-radius: 50%;
+
+  margin-right: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.status-indicator[name='close-circle'] {
+  color: #f44336;
+}
+
+.loader-reviews-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+p {
+  margin: 0;
+  margin-bottom: 0.5rem;
+}

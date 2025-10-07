@@ -1,0 +1,148 @@
+<ion-content
+  color="medium"
+  [scrollY]="false"
+  color="dark"
+  [class.ion-padding]="store.selectedGameDetailsResource.isLoading()"
+>
+  @if (store.selectedGameDetailsResource.isLoading()) {
+    <app-spinner />
+  } @else if (store.selectedGameDetails()) {
+    <div class="game-details-container">
+      <app-game-details-header
+        [style]="'height:' + gameDetailsHeaderHeight()"
+        [style.display]="
+          gameDetailsHeaderHeight() === '0%' ? 'none' : 'inherit'
+        "
+        [gameDetails]="store.selectedGameDetails()"
+      />
+
+      <div
+        class="buttons-container"
+        [style.display]="
+          buttonsContainerHeight() === '0rem' ? 'none' : 'inherit'
+        "
+        [style]="'height:' + buttonsContainerHeight()"
+      >
+        <ion-button
+          fill="clear"
+          class="custom-button"
+          [class.active]="selectedButton === 'Description'"
+          strong="true"
+          size="default"
+          mode="ios"
+          (click)="clickOnButton('Description', false)"
+          (keypress)="clickOnButton('Description', false)"
+          >{{ "HOME.GAME_DETAILS.DESCRIPTION_BUTTON" | translate }}</ion-button
+        >
+        <ion-button
+          fill="clear"
+          [class.active]="selectedButton === 'Reviews'"
+          strong="true"
+          size="default"
+          mode="ios"
+          (click)="onShowReviewsClick()"
+          (keypress)="onShowReviewsClick()"
+          >{{ "HOME.GAME_DETAILS.REVIEWS_BUTTON" | translate }}</ion-button
+        >
+        <ion-button
+          fill="clear"
+          [class.active]="selectedButton === 'Hub'"
+          [disabled]="!userStore.token()"
+          strong="true"
+          size="default"
+          mode="ios"
+          (click)="clickOnButton('Hub', !userStore.token())"
+          (keypress)="clickOnButton('Hub', !userStore.token())"
+          >{{ "HOME.GAME_DETAILS.HUB_BUTTON" | translate }}</ion-button
+        >
+      </div>
+
+      <div
+        class="description-reviews"
+        [style]="'height:' + descriptionReviewsHeight()"
+      >
+        @if (
+          selectedButton === "Description" &&
+          store.selectedGameDetails()?.description
+        ) {
+          <p class="review-description">
+            {{ store.selectedGameDetails()?.description ?? "" | decodeHtml }}
+          </p>
+
+          <div class="online-count-container">
+            <div class="online-count">
+              <ion-icon
+                [name]="
+                  store.selectedGameOnlineCount() !== null
+                    ? 'ellipse'
+                    : 'close-circle'
+                "
+                [class.online-indicator]="
+                  store.selectedGameOnlineCount() !== null
+                "
+                class="status-indicator"
+              />
+              <span
+                >{{ store.selectedGameOnlineCount() }}
+                {{
+                  store.selectedGameOnlineCount() !== null
+                    ? ("HOME.GAME_DETAILS.PLAYERS_ONLINE" | translate)
+                    : "N/A"
+                }}</span
+              >
+              <ion-icon
+                name="refresh-arrows"
+                class="refresh-icon"
+                [ngStyle]="{
+                  opacity: isRefreshIconDisabled() ? 0.5 : 1,
+                }"
+                [class.icon-loading]="isPlayerCountLoading()"
+                (click)="!isRefreshIconDisabled() && fetchPlayersCount()"
+                (keypress)="!isRefreshIconDisabled() && fetchPlayersCount()"
+              />
+            </div>
+          </div>
+        } @else if (selectedButton === "Reviews") {
+          <!-- Show default 'No Reviews' if there isn't any -->
+          @if (
+            (!store.selectedReviews() ||
+              store.selectedReviews()?.length === 0) &&
+            !areReviewsLoading()
+          ) {
+            <div class="no-reviews-container">
+              <p>{{ "HOME.GAME_DETAILS.NO_REVIEWS_YET" | translate }}</p>
+            </div>
+          }
+          <!-- Else, show reviews -->
+          @else {
+            @for (
+              review of store.selectedReviews();
+              track review;
+              let isLast = $last
+            ) {
+              <app-review
+                [review]="review"
+                (loadMoreReviews)="loadReviews()"
+                [isLast]="isLast"
+              />
+            }
+
+            <!-- Show spinner if it's loading -->
+            @if (areReviewsLoading()) {
+              <div class="loader-reviews-container">
+                <app-spinner type="circular" />
+              </div>
+            }
+          }
+        } @else if (selectedButton === "Hub") {
+          <app-create-room-form
+            [gameId]="store.selectedGameId()"
+            [canCreate]="canCreate()"
+            [class.ion-padding]="isHubInputFocused()"
+            (isInputFocused)="setIsHubInputFocused($event)"
+          />
+        }
+      </div>
+    </div>
+  }
+</ion-content>

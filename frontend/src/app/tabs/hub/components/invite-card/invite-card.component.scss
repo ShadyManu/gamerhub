@@ -1,0 +1,41 @@
+h3, p, span {
+  margin: 0;
+}
+
+.invited-by {
+  font-style: italic;
+  opacity: 0.5;
+}
+
+.invited-by-username {
+  opacity: 1;
+  font-style: normal;
+}
+
+.invite-card {
+  display: flex;
+  flex-direction: column;
+  justify-content:space-around;
+  gap: 1rem;
+}
+
+.first-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+ion-img::part(image) {
+  object-fit: cover;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.75rem;
+}
+
+.invite-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: flex-start;
+}

@@ -1,0 +1,41 @@
+.sessions-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+  height: auto;
+  max-height: 100%;
+}
+
+.no-sessions {
+  text-align: start;
+  width: 100%
+}
+
+.session-date {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.date-dash {
+  display: flex;
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 10%,
+    rgba(255, 255, 255, 0.3) 90%,
+    transparent 100%
+  );
+}
+
+h4 {
+  margin: 0;
+}
+
+.session-card-container {
+  width: 100%;
+}

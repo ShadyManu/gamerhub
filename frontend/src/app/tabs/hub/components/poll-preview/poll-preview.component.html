@@ -1,0 +1,72 @@
+<ion-card class="vote-card">
+  <ion-card-header>
+    <ion-card-title>{{ poll().question }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <div class="poll-options">
+      @for (option of poll().options; track option.id) {
+        <ion-item
+          class="ion-activatable"
+          [scrollX]="false"
+          [scrollY]="false"
+          [lines]="'none'"
+          (click)="selectOption(option.id)"
+          (keydown)="selectOption(option.id)"
+        >
+          <div class="strategy-option">
+            <div class="option">
+              @if (poll().canUsersVoteMultipleOptions) {
+                <input
+                  type="checkbox"
+                  [checked]="selectedOptions().includes(option.id)"
+                  [value]="option.id"
+                />
+              } @else {
+                <input
+                  type="radio"
+                  [checked]="selectedOptions().includes(option.id)"
+                  [value]="option.id"
+                />
+              }
+              <div class="option-content">
+                <span>{{ option.option }}</span>
+
+                <div class="avatars">
+                  @for (avatar of option.answers; track $index) {
+                    <div class="avatar">
+                      <img
+                        [src]="
+                          avatar.profilePicture ??
+                          'assets/images/default-avatar.png'
+                        "
+                        alt="voter"
+                      />
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="progress-container">
+              <div
+                class="progress-bar"
+                [style.width]="option.percentage + '%'"
+              ></div>
+            </div>
+          </div>
+          <ion-ripple-effect />
+        </ion-item>
+      }
+    </div>
+  </ion-card-content>
+  <div style="padding: 1rem; padding-top: 0">
+    <ion-button
+      style="margin-top: 0"
+      [disabled]="isVoteDisabled()"
+      expand="block"
+      (click)="vote()"
+      (keydown)="vote()"
+      >{{ "HUB.SESSIONS.SESSION.VOTE" | translate }}</ion-button
+    >
+  </div>
+</ion-card>

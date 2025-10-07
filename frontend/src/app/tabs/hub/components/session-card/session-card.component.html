@@ -1,0 +1,63 @@
+<div
+  class="session-card-container card-host ion-activatable"
+  (click)="toggleIsOpen()"
+  (keydown)="toggleIsOpen()"
+>
+  <div class="card-container">
+    <div class="left-icon">
+      @if (session().willParticipate === WILL_PARTICIPATE_ENUM.Pending) {
+        <!-- Pending status -->
+        <ion-icon class="locked-icon" name="locked" size="large" />
+      } @else if (session().willParticipate === WILL_PARTICIPATE_ENUM.Yes) {
+        <!-- Yes status -->
+        <ion-icon class="joined-icon" name="checkmark" size="large" />
+      } @else if (session().willParticipate === WILL_PARTICIPATE_ENUM.No) {
+        <!-- No status -->
+        <ion-icon class="refused-icon" name="close-circle" size="large" />
+      }
+    </div>
+
+    <div class="details-container">
+      <h4>{{ session().name }}</h4>
+      <span
+        >{{ session().participantCount }}
+        {{ "HUB.SESSIONS.PARTICIPANTS" | translate }}</span
+      >
+      <div class="dates-container">
+        <ion-icon name="start-time" color="tertiary" />
+        <div class="date">
+          <p>{{ session().startDate | localDate: "MMM d, h:mm a" }}</p>
+          <p>{{ session().endDate | localDate: "MMM d, h:mm a" }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ion-ripple-effect />
+</div>
+
+@if (isOpen()) {
+  <div class="card-host" [class.hidden]="!isOpen()" [class.open]="isOpen()">
+    <app-accept-decline-card
+      [id]="session().id"
+      (acceptId)="emitAcceptSession()"
+      (declineId)="emitDeclineSession()"
+      (deleteId)="emitDeleteSession()"
+      (joinId)="emitJoinSession()"
+      [showAcceptButton]="
+        session().willParticipate !== WILL_PARTICIPATE_ENUM.Yes
+      "
+      [showJoinButton]="session().willParticipate === WILL_PARTICIPATE_ENUM.Yes"
+      [showDeclineButton]="
+        session().willParticipate === WILL_PARTICIPATE_ENUM.Pending
+      "
+      [showLeaveButton]="
+        session().willParticipate === WILL_PARTICIPATE_ENUM.Yes
+      "
+      [showDeleteButton]="
+        session().role === ROLE_ENUM.Host &&
+        session().willParticipate === WILL_PARTICIPATE_ENUM.Yes &&
+        session().participantCount === 1
+      "
+    />
+  </div>
+}

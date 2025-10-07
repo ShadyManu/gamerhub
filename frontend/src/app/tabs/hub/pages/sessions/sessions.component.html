@@ -1,0 +1,75 @@
+<ion-content color="dark" class="ion-padding" style="padding-bottom: 0">
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button
+      size="small"
+      color="light"
+      (click)="hubStore.openCreateSessionModal()"
+      (keydown)="hubStore.openCreateSessionModal()"
+    >
+      <ion-icon name="add" />
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal
+    #modal
+    [isOpen]="hubStore.isCreateSessionModalOpen()"
+    [mode]="'ios'"
+    [presentingElement]="presentingElement"
+    [keepContentsMounted]="false"
+    (didDismiss)="hubStore.closeCreateSessionModal()"
+  >
+    <ng-template>
+      <ion-content [scrollX]="false" [scrollY]="false">
+        <app-create-session [roomId]="_roomId" />
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <div class="sessions-container">
+    <ion-refresher
+      slot="fixed"
+      (ionRefresh)="refreshPage($event)"
+      [mode]="'ios'"
+      pullFactor="0.3"
+      pullMin="40"
+    >
+      <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+    <h3 size="medium">
+      {{ "HUB.SESSIONS.TITLE" | translate }}
+    </h3>
+
+    @if (hubStore.filteredSessionPreviewsResponse().length === 0) {
+      <p class="no-sessions">
+        {{ "HUB.SESSIONS.NO_SESSIONS" | translate }}
+      </p>
+    }
+    @for (
+      sessionPreviewResponse of hubStore.filteredSessionPreviewsResponse();
+      track $index
+    ) {
+      <div class="session-date">
+        <div class="date-dash before"></div>
+        <h4>
+          {{
+            sessionPreviewResponse.day === todayDate
+              ? ("COMMON.TODAY" | translate)
+              : (sessionPreviewResponse.day | localDate: "dd MMMM yyyy")
+          }}
+        </h4>
+        <div class="date-dash after"></div>
+      </div>
+      @for (session of sessionPreviewResponse.sessions; track session.id) {
+        <div class="session-card-container" slot="content">
+          <app-session-card
+            [session]="session"
+            (acceptSession)="acceptSession($event)"
+            (declineSession)="declineSession($event)"
+            (enterSession)="enterSession($event)"
+            (deleteSession)="deleteSession($event)"
+          />
+        </div>
+      }
+    }
+  </div>
+</ion-content>

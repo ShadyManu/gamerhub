@@ -1,0 +1,54 @@
+:host {
+  height: 100%;
+}
+
+.create-room-form-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+ion-item {
+  width: 100%;
+  margin-top: 0.5rem;
+  --background: #1c1c1d;
+}
+
+ion-list {
+  background-color: transparent;
+
+  margin-right: 0;
+  -webkit-margin-start: 0!important;
+  margin-inline-start: 0!important;
+  -webkit-margin-end: 0!important;
+  margin-inline-end: 0!important;
+
+  flex-grow: 1;
+}
+
+h5 {
+  margin: 0;
+}
+
+ion-button {
+  color: #ffffff;
+  width: 45%;
+  border: none;
+  border-radius: 10px;
+}
+
+ion-button.create-room-button {
+  background-image: linear-gradient(to right, #6447f1, #a874fc);
+  width: 100%;
+}
+ion-button.create-room-button-created {
+  background-color: #28A745;
+  width: 100%;
+}
+ion-button.create-room-button-error {
+  background-color: #DC3545;
+  width: 100%;
+}

@@ -1,0 +1,41 @@
+<ion-card
+  class="game-card ion-activatable"
+  [ngStyle]="{
+    backgroundImage: isImageLoading()
+      ? ''
+      : 'url(' + gamePreview().imageUrl + ')',
+  }"
+  almostVisible
+  [threshold]="0"
+  [rootMargin]="'200px'"
+  (visibilityChange)="onVisibilityChange($event)"
+  (click)="onCardSelected()"
+  (keydown)="onCardSelected()"
+>
+  <div class="loader-container">
+    <app-spinner type="circular" *ngIf="isImageLoading()" />
+  </div>
+  <div class="game-info-wrapper">
+    <div class="first-row">
+      <div class="game-title">{{ gamePreview().name }}</div>
+      <div class="players-count">
+        <app-spinner type="dots" *ngIf="isOnlineCountLoading()" />
+        <ion-icon
+          *ngIf="!isOnlineCountLoading()"
+          [name]="onlineCount() !== null ? 'ellipse' : 'close-circle'"
+          [class.online-indicator]="onlineCount() !== null"
+          class="status-indicator"
+        />
+        <span class="count" *ngIf="!isOnlineCountLoading()">{{
+          onlineCount() !== null ? onlineCount() : "N/A"
+        }}</span>
+      </div>
+    </div>
+    <div class="second-row">
+      <p class="game-description">
+        {{ gamePreview().smallDescription | decodeHtml }}
+      </p>
+    </div>
+  </div>
+  <ion-ripple-effect />
+</ion-card>

@@ -1,0 +1,48 @@
+ion-accordion-group {
+  margin: 0;
+}
+
+.invite-card-host {
+  border-radius: 0.75rem;
+  margin-top: 1rem;
+
+  background-color: rgba(35, 34, 35, 0.84);
+  border: 1.73px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.removing {
+  animation: shrink 0.6s forwards, shrinkPaddingBorder 0.4s forwards;
+  animation-delay: 0s, 0.5s;
+  max-height: 100rem;
+  overflow: hidden;
+}
+
+@keyframes shrink {
+  0% {
+    height: auto;
+  }
+  50% {
+    height: 50%;
+    padding-bottom: 1rem
+  }
+  100% {
+    height: 0;
+    max-height: 0;
+    padding-bottom: 0;
+  }
+}
+
+@keyframes shrinkPaddingBorder {
+  0% {
+    padding-top: inherit;
+  }
+  50% {
+    padding-top: calc(inherit / 2);
+    padding-bottom: calc(inherit / 2);
+  }
+  100% {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}

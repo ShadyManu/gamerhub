@@ -1,0 +1,289 @@
+.game-header {
+  height: 100%;
+  width: 100%;
+  border-radius: 0 0 1.5rem 1.5rem;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  color: white;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+}
+
+.game-image {
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+/* iPhone SE (1st generation) */
+@media (max-width: 320px) {
+  .game-image {
+    height: 42%;
+  }
+  .game-info {
+    height: 58%;
+  }
+}
+/* iPhone 6/7/8 */
+@media (min-width: 375px) and (max-width: 414px) {
+  .game-image {
+    height: 45%;
+  }
+  .game-info {
+    height: 55%;
+  }
+}
+/* iPhone X/XS/11 Pro */
+@media (min-width: 375px) and (max-width: 812px) {
+  .game-image {
+    height: 48%;
+  }
+  .game-info {
+    height: 52%;
+  }
+}
+/* iPhone XR/11 */
+@media (min-width: 414px) and (max-width: 896px) {
+  .game-image {
+    height: 50%;
+  }
+  .game-info {
+    height: 50%;
+  }
+}
+/* iPhone 12/13/14 */
+@media (min-width: 390px) and (max-width: 926px) {
+  .game-image {
+    height: 52%;
+  }
+  .game-info {
+    height: 48%;
+  }
+}
+/* iPhone 14 Pro Max */
+@media (min-width: 430px) and (max-width: 932px) {
+  .game-image {
+    height: 55%;
+  }
+  .game-info {
+    height: 45%;
+  }
+}
+
+
+/* Tablet */
+@media (min-width: 576px) and (max-width: 767px) {
+  .game-image {
+    height: 22rem;
+  }
+}
+/* Desktop */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .game-image {
+    height: 25rem;
+  }
+}
+/* Large Desktop */
+@media (min-width: 1024px) {
+  .game-image {
+    height: 30rem;
+  }
+}
+// 2k+
+@media (min-width: 1440px) {
+  .game-image {
+    height: 35rem;
+  }
+}
+// 4k+
+@media (min-width: 2560px) {
+  .game-image {
+    height: 40rem;
+  }
+}
+
+// Effect gradient and blur on the top
+.game-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+  backdrop-filter: blur(0.125rem);
+  -webkit-backdrop-filter: blur(0.125rem);
+  z-index: 1;
+}
+
+.back-button {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+}
+
+.back-button ion-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  color: white;
+  cursor: pointer;
+}
+
+.game-info {
+  padding: 1rem;
+  border: solid 0.125rem #505050;
+  border-top: none;
+  background-color: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(0.625rem);
+  -webkit-backdrop-filter: blur(0.625rem);
+  border-radius: 0 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.game-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-title {
+  width: 65%;
+  font-weight: bold;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visit-website-btn {
+  text-align: center;
+  background-color: transparent;
+  padding: 0.5rem 1rem;
+  border-radius: 1.25rem;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  color: transparent;
+
+  background-image: linear-gradient(45deg, #553ed6, #ab76f9);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.visit-website-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 0.125rem;
+  background: linear-gradient(45deg, #553ed6, #ab76f9);
+  mask:
+    linear-gradient(white, white) content-box,
+    linear-gradient(white, white);
+  -webkit-mask:
+    linear-gradient(white, white) content-box,
+    linear-gradient(white, white);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+.visit-website-btn:hover::before {
+  opacity: 0.6;
+  filter: brightness(1.3);
+}
+.visit-website-btn:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease-out;
+}
+.visit-website-btn:active {
+  opacity: 0.7;
+}
+
+.rating-section {
+  display: flex;
+  align-items: center;
+}
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  margin-right: 0.625rem;
+}
+
+.star-icon {
+  color: #ff9d00;
+  filter: drop-shadow(0 0 0.25rem rgba(255, 157, 0, 0.7));
+  animation: starGlow 2s infinite alternate;
+}
+
+.rating-value {
+  margin-left: 0.625rem;
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+.review-count {
+  color: #a0a0a0;
+  font-size: 0.875rem;
+}
+
+.divider {
+  height: 0.063rem;
+  background-color: #3a3a3a;
+}
+
+.icon-details-wrapper {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.details-section {
+  display: flex;
+  justify-content: space-between;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 33%;
+}
+
+.detail-item ion-icon {
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
+
+  color: #9966ff;
+}
+
+.detail-label {
+  color: #a0a0a0;
+  font-size: 0.875rem;
+}
+
+.detail-value {
+  font-weight: bold;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  max-width: 100%;
+  width: 100%;
+  word-wrap: break-word;
+}

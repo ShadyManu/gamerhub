@@ -1,0 +1,99 @@
+<div class="create-room-form-container">
+  @if (canCreate()) {
+    <div style="width: 100%">
+      <h5>{{ "HOME.GAME_DETAILS.NEW_ROOM_CREATE_NEW_ROOM" | translate }}</h5>
+      <ion-item
+        color="light"
+        [style.outline]="
+          roomNameControl.invalid && roomNameControl.touched
+            ? '1px solid red'
+            : ''
+        "
+      >
+        <ion-input
+          aria-label="Email"
+          [value]="''"
+          [formControl]="roomNameControl"
+          [placeholder]="
+            'HOME.GAME_DETAILS.NEW_ROOM_INPUT_PLACEHOLDER' | translate
+          "
+          (ionFocus)="isInputFocused.emit(true)"
+          (ionBlur)="isInputFocused.emit(false)"
+        />
+      </ion-item>
+    </div>
+    <div style="width: 100%; margin-top: 0.25rem">
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 1rem;
+        "
+      >
+        <ion-list [inset]="true">
+          <ion-item>
+            <ion-input
+              [formControl]="usernameControl"
+              [label]="'HOME.GAME_DETAILS.NEW_ROOM_INVITE_PLAYERS' | translate"
+              [placeholder]="
+                'HOME.GAME_DETAILS.NEW_ROOM_USERNAME_PLACEHOLDER' | translate
+              "
+              (ionFocus)="isInputFocused.emit(true)"
+              (ionBlur)="isInputFocused.emit(false)"
+            />
+          </ion-item>
+        </ion-list>
+        <ion-icon
+          size="large"
+          style="fill: greenyellow"
+          slot="icon-only"
+          name="add-circle-sharp"
+          aria-hidden="true"
+          [style.opacity]="usernameControl.invalid || isCreated() ? 0.6 : 1"
+          (click)="addUsername()"
+          (keydown)="addUsername()"
+        />
+      </div>
+      @for (username of usernames(); track $index) {
+        <ion-chip>
+          <ion-label>{{ username }}</ion-label>
+          <ion-icon
+            name="close-circle"
+            (click)="removeUsername(username)"
+            (keydown)="removeUsername(username)"
+          />
+        </ion-chip>
+      }
+    </div>
+    <div style="flex-grow: 1"></div>
+    <ion-button
+      expand="full"
+      [class.create-room-button-created]="isCreated()"
+      [class.create-room-button-error]="!isCreated() && isError()"
+      [class.create-room-button]="!isCreated() && !isError()"
+      mode="ios"
+      fill="clear"
+      (click)="createRoom()"
+      (keydown)="createRoom()"
+      [disabled]="
+        roomNameControl.invalid || isCreated() || isError() || !canCreate()
+      "
+    >
+      @if (isLoading() === false) {
+        {{
+          (isCreated() && !isError() && canCreate()
+            ? "HOME.GAME_DETAILS.NEW_ROOM_CREATED_BUTTON"
+            : isError()
+              ? "HOME.GAME_DETAILS.NEW_ROOM_ERROR_BUTTON"
+              : "HOME.GAME_DETAILS.NEW_ROOM_CREATE_BUTTON"
+          ) | translate
+        }}
+      } @else {
+        <app-spinner />
+      }
+    </ion-button>
+  } @else {
+    <h5>{{ "HOME.GAME_DETAILS.NEW_ROOM_ALREADY_CREATED" | translate }}</h5>
+  }
+</div>
