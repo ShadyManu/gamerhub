@@ -102,6 +102,13 @@ The backend follows **Clean Architecture** with five main layers:
   - A custom **realm** is imported with predefined settings (backend/keycloak/realms/gamerhub-realm-export.json which contain clients, secrets, etc.);
   - Backend loads secrets and clients ids via environment variables from Web/appsettings.Development.json.
 
+## 🗃️ Logs
+
+- Handled by **Seq**, which is a centralized structured logs, to captures the detailed events inside the application. It has been containerized in the docker-compose.yml. When it will run for the first time, it will create a new user with these credentials:
+  **admin**
+  **ChangeMe123!**
+  and you can access it locally at this url: http://host.docker.internal:80/ . At first login, it will ask you to update the password.
+
 ## ✨ Features
 
 - **CQRS with MediatR** – Clear separation of commands and queries;
