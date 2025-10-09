@@ -20,4 +20,13 @@ public class PollRepository(ApplicationDbContext context)
             .Where(e => e.Id == id)
             .FirstOrDefaultAsync(ct);
     }
+
+    public async Task<List<PollEntity>> GetAllExpiredPollsAsync()
+    {
+        return await context
+            .Polls
+            .AsQueryable()
+            .Where(e => e.EndDate < DateTime.Now)
+            .ToListAsync();
+    }
 }

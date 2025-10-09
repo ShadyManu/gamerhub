@@ -170,6 +170,7 @@ public static class InfrastructureDependencyInjection
                 PopulateGamesFromSteamApiJobSetup.RegisterJob(services);
                 CleanUnusedPicturesJobSetup.RegisterJob(services);
                 RemoveExpiredSessionsJobSetup.RegisterJob(services);
+                RemoveExpiredPollsJobSetup.RegisterJob(services);
                 RemoveOutdatedSteamGamesJobSetup.RegisterJob(services);
             
                 options.UsePersistentStore(persistenceOptions =>

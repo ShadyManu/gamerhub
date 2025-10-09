@@ -104,10 +104,16 @@ The backend follows **Clean Architecture** with five main layers:
 
 ## 🗃️ Logs
 
-- Handled by **Seq**, which is a centralized structured logs, to captures the detailed events inside the application. It has been containerized in the docker-compose.yml. When it will run for the first time, it will create a new user with these credentials:
-  **admin**
-  **ChangeMe123!**
-  and you can access it locally at this url: http://host.docker.internal:80/ . At first login, it will ask you to update the password.
+Handled by **Seq**, which is a centralized structured logs, to captures the detailed events inside the application. It has been containerized in the docker-compose.yml. When it will run for the first time, it will create a new user with these credentials:
+
+- **admin**
+- **ChangeMe123!**
+
+and you can access it locally at this url:
+
+- http://host.docker.internal:80/
+
+At first login, it will ask you to update the password.
 
 ## ✨ Features
 
