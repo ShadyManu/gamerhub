@@ -3,8 +3,6 @@ using Application.Commons.Interfaces.CQRS;
 using Application.Commons.Interfaces.Repositories.Hub.Rooms;
 using Application.Commons.Result;
 using Application.Dto.Hub.Rooms;
-using Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 
 namespace Application.Features.Hub.Rooms.Queries.GetAllByUserId;
 
@@ -14,13 +12,11 @@ internal sealed class GetJoinedRoomsQueryHandler : IQueryHandler<GetJoinedRoomsQ
 {
     private readonly IUser _user;
     private readonly IRoomParticipantRepository _roomParticipantRepository;
-    private readonly IRoomRepository _roomRepository;
 
-    public GetJoinedRoomsQueryHandler(IUser user, IRoomParticipantRepository roomParticipantRepository, IRoomRepository roomRepository)
+    public GetJoinedRoomsQueryHandler(IUser user, IRoomParticipantRepository roomParticipantRepository)
     {
         _user = user;
         _roomParticipantRepository = roomParticipantRepository;
-        _roomRepository = roomRepository;
     }
 
     public async Task<Result<List<RoomPreviewDto>>> Handle(GetJoinedRoomsQuery request, CancellationToken cancellationToken)

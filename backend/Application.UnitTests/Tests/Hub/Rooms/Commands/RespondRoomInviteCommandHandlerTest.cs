@@ -27,7 +27,7 @@ public class RespondRoomInviteCommandHandlerTest
     public void Validate_ShouldReturnInvalid_WhenActionIsPending()
     {
         // Arrange
-        var command = new RespondRoomInviteCommand(Guid.NewGuid(), Domain.Enums.WillParticipateEnum.Pending);
+        var command = new RespondRoomInviteCommand(Guid.NewGuid(), WillParticipateEnum.Pending);
         
         // Act
         var (isValid, errorMessage) = command.Validate();
@@ -41,7 +41,7 @@ public class RespondRoomInviteCommandHandlerTest
     public void Validate_ShouldReturnValid_WhenActionIsNotPending()
     {
         // Arrange
-        var command = new RespondRoomInviteCommand(Guid.NewGuid(), Domain.Enums.WillParticipateEnum.Yes);
+        var command = new RespondRoomInviteCommand(Guid.NewGuid(), WillParticipateEnum.Yes);
         
         // Act
         var (isValid, errorMessage) = command.Validate();
@@ -55,7 +55,7 @@ public class RespondRoomInviteCommandHandlerTest
     public async Task Handle_ShouldReturnUnauthorized_WhenUserIsNotParticipant()
     {
         // Arrange
-        var command = new RespondRoomInviteCommand(Guid.NewGuid(), Domain.Enums.WillParticipateEnum.Yes);
+        var command = new RespondRoomInviteCommand(Guid.NewGuid(), WillParticipateEnum.Yes);
         _user.Setup(u => u.Id).Returns(Guid.NewGuid());
         _roomParticipantRepository
             .Setup(r => r.GetRoomParticipantIfAllowedAsync(

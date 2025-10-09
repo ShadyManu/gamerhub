@@ -4,8 +4,6 @@ using Application.Commons.Interfaces.Repositories.Hub.Sessions;
 using Application.Commons.Interfaces.Repositories.User;
 using Application.Commons.Result;
 using Application.Dto.Chat;
-using Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Sessions.Queries.GetAll;

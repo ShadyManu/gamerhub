@@ -1,11 +1,8 @@
 using Application.Commons.Interfaces.Auth;
-using Application.Commons.Interfaces.Repositories;
 using Application.Commons.Interfaces.Repositories.Hub.Rooms;
 using Application.Commons.Interfaces.Repositories.User;
 using Application.Dto.Hub.Rooms;
 using Application.Features.Hub.Rooms.Queries.GetPendingInvitesByUserId;
-using Application.UnitTests.Utilities;
-using Domain.Entities.Hub.Rooms;
 using Moq;
 
 namespace Application.UnitTests.Tests.Hub.Rooms.Queries;
@@ -14,8 +11,6 @@ public class GetPendingInvitesByUserIdQueryHandlerTest
 {
     private readonly Mock<IUser> _userMock = new();
     private readonly Mock<IRoomParticipantRepository> _roomParticipantRepositoryMock = new();
-    private readonly Mock<IRoomRepository> _roomRepositoryMock = new();
-    private readonly Mock<IGameRepository> _gameRepositoryMock = new();
     private readonly Mock<IUserRepository> _userRepositoryMock = new();
     private readonly GetPendingInvitesByUserIdQueryHandler _handler;
 
@@ -24,9 +19,7 @@ public class GetPendingInvitesByUserIdQueryHandlerTest
         _handler = new GetPendingInvitesByUserIdQueryHandler(
             _userMock.Object,
             _roomParticipantRepositoryMock.Object,
-            _userRepositoryMock.Object,
-            _roomRepositoryMock.Object,
-            _gameRepositoryMock.Object);
+            _userRepositoryMock.Object);
     }
     
     [Fact]

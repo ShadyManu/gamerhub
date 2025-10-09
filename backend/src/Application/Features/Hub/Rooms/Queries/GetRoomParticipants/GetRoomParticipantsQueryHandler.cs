@@ -3,8 +3,6 @@ using Application.Commons.Interfaces.CQRS;
 using Application.Commons.Interfaces.Repositories.Hub.Rooms;
 using Application.Commons.Result;
 using Application.Dto.Hub.Rooms;
-using Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Rooms.Queries.GetRoomParticipants;

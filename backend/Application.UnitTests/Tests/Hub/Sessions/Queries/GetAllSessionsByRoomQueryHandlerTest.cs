@@ -4,7 +4,6 @@ using Application.Commons.Interfaces.Repositories.Hub.Sessions;
 using Application.Commons.Result;
 using Application.Dto.Hub.Sessions;
 using Application.Features.Hub.Sessions.Queries.GetAll;
-using Domain.Entities.Hub.Sessions;
 using Domain.Enums;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;

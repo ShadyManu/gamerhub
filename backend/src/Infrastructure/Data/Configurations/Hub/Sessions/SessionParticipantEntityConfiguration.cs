@@ -1,5 +1,4 @@
 using Domain.Entities.Hub.Sessions;
-using Domain.Enums;
 using Infrastructure.Data.Configurations.Common;
 using Infrastructure.Data.Constants;
 using Microsoft.EntityFrameworkCore;

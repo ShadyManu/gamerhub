@@ -7,7 +7,6 @@ using Application.Commons.Result;
 using Application.Dto.Hub.Polls;
 using Domain.Entities.Hub.Polls;
 using Mapster;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Polls.Commands;

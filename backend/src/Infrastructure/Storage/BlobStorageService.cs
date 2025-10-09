@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Application.Commons.Interfaces.Services;
 using Azure.Storage.Blobs;
-using Azure.Storage.Blobs.Models;
 using Domain.Enums;
 using ImageMagick;
 using Microsoft.Extensions.Configuration;

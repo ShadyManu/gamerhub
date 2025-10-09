@@ -1,8 +1,5 @@
-using Application.Commons.Constants;
 using Application.Commons.Interfaces.Services;
-using Application.Commons.Result;
 using Application.Dto.Chat;
-using Application.Dto.Hub.Sessions;
 using Application.Features.Hub.Sessions.Commands.Create;
 using Application.Features.Hub.Sessions.Commands.Delete;
 using Application.Features.Hub.Sessions.Queries.GetAll;
@@ -12,8 +9,6 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.Session;
-using Microsoft.IdentityModel.Tokens;
 using Presentation.Extensions;
 
 namespace Presentation.Endpoints;

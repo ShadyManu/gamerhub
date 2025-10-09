@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -133,7 +134,7 @@ public partial class SteamService : ISteamService
             return true;
 
             static bool IsTransient(HttpRequestException ex)
-                => ex.StatusCode is >= System.Net.HttpStatusCode.InternalServerError or (System.Net.HttpStatusCode)429; // Too Many Requests
+                => ex.StatusCode is >= HttpStatusCode.InternalServerError or (HttpStatusCode)429; // Too Many Requests
 
             static TimeSpan Jitter(TimeSpan baseDelay)
             {

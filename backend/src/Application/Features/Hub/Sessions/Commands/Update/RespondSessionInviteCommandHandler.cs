@@ -6,7 +6,6 @@ using Application.Commons.Interfaces.Services;
 using Application.Commons.Result;
 using Domain.Entities.Hub.Sessions;
 using Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Sessions.Commands.Update;

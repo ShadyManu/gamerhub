@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace Application.IntegrationTests.Utilities;
 
 public static class TestUtilities
@@ -27,11 +29,11 @@ public static class TestUtilities
         var entityType = typeof(TEntity);
         var dtoType = typeof(TDto);
 
-        var dtoProperties = dtoType.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        var dtoProperties = dtoType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
 
         foreach (var dtoProp in dtoProperties)
         {
-            var entityProp = entityType.GetProperty(dtoProp.Name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            var entityProp = entityType.GetProperty(dtoProp.Name, BindingFlags.Public | BindingFlags.Instance);
             if (entityProp == null) continue;
 
             var dtoValue = dtoProp.GetValue(dto);
@@ -44,7 +46,7 @@ public static class TestUtilities
     private static void AssertObjectsEqual<T>(T expected, T actual)
     {
         var type = typeof(T);
-        var properties = type.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+        var properties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance);
 
         foreach (var prop in properties)
         {

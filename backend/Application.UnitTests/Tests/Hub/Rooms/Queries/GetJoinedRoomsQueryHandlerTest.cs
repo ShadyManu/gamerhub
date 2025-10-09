@@ -11,15 +11,13 @@ public class GetJoinedRoomsQueryHandlerTest
 {
     private readonly Mock<IUser> _userMock = new();
     private readonly Mock<IRoomParticipantRepository> _roomParticipantRepositoryMock = new();
-    private readonly Mock<IRoomRepository> _roomRepositoryMock = new();
     private readonly GetJoinedRoomsQueryHandler _handler;
 
     public GetJoinedRoomsQueryHandlerTest()
     {
         _handler = new GetJoinedRoomsQueryHandler(
             _userMock.Object,
-            _roomParticipantRepositoryMock.Object,
-            _roomRepositoryMock.Object);
+            _roomParticipantRepositoryMock.Object);
     }
     
     [Fact]

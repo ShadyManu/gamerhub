@@ -6,8 +6,6 @@ using Application.Commons.Interfaces.Repositories.Hub.Sessions;
 using Application.Commons.Result;
 using Application.Dto.Hub.Polls;
 using Domain.Entities.Hub.Polls;
-using Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Polls.Commands;

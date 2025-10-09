@@ -21,7 +21,7 @@ public class BaseRepository<TEntity> : IRepository<TEntity>
         };
     }
 
-    public virtual async Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public virtual async Task<TEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         return await _dbSet.FindAsync(id, cancellationToken);
     }

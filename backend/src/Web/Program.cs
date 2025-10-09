@@ -1,5 +1,5 @@
-﻿using Carter;
-using Application;
+﻿using Application;
+using Carter;
 using GamerHub.Web;
 using GamerHub.Web.Extensions;
 using Infrastructure;

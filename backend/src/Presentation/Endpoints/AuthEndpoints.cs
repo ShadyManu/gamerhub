@@ -1,6 +1,4 @@
-using Application.Commons.Constants;
 using Application.Commons.Interfaces.Auth;
-using Application.Commons.Result;
 using Application.Dto.Auth;
 using Application.Features.User.Commands.Create;
 using Carter.OpenApi;

@@ -14,22 +14,16 @@ public class GetPendingInvitesByUserIdQueryHandler : IQueryHandler<GetPendingInv
 {
     private readonly IUser _user;
     private readonly IRoomParticipantRepository _roomParticipantRepository;
-    private readonly IRoomRepository _roomRepository;
-    private readonly IGameRepository _gameRepository;
     private readonly IUserRepository _userRepository;
 
     public GetPendingInvitesByUserIdQueryHandler(
         IUser user,
         IRoomParticipantRepository roomParticipantRepository,
-        IUserRepository userRepository,
-        IRoomRepository roomRepository,
-        IGameRepository gameRepository)
+        IUserRepository userRepository)
     {
         _user = user;
         _roomParticipantRepository = roomParticipantRepository;
         _userRepository = userRepository;
-        _roomRepository = roomRepository;
-        _gameRepository = gameRepository;
     }
 
     public async Task<Result<List<PendingInviteDto>>> Handle(GetPendingInvitesByUserIdQuery request, CancellationToken cancellationToken)

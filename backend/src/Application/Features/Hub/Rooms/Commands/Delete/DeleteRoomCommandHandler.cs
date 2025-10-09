@@ -2,7 +2,6 @@ using Application.Commons.Interfaces.Auth;
 using Application.Commons.Interfaces.CQRS;
 using Application.Commons.Interfaces.Repositories.Hub.Rooms;
 using Application.Commons.Result;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Rooms.Commands.Delete;

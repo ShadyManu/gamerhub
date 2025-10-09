@@ -1,4 +1,3 @@
-using Domain.Entities;
 using Domain.Entities.Hub.Rooms;
 using Infrastructure.Data.Configurations.Common;
 using Infrastructure.Data.Constants;

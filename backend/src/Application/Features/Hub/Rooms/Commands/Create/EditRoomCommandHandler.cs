@@ -1,12 +1,11 @@
 using Application.Commons.Constants;
 using Application.Commons.Interfaces.Auth;
 using Application.Commons.Interfaces.CQRS;
-using Application.Commons.Interfaces.Repositories.User;
 using Application.Commons.Interfaces.Repositories.Hub.Rooms;
+using Application.Commons.Interfaces.Repositories.User;
 using Application.Commons.Result;
 using Domain.Entities.Hub.Rooms;
 using Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Rooms.Commands.Create;

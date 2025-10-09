@@ -9,7 +9,6 @@ using Domain.Entities.Hub.Sessions;
 using Domain.Enums;
 using Mapster;
 using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Application.Features.Hub.Sessions.Commands.Create;

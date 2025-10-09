@@ -1,6 +1,5 @@
 using Application.Commons.Constants;
 using Domain.Entities.User;
-using Domain.Enums;
 using Infrastructure.Data.Configurations.Common;
 using Infrastructure.Data.Constants;
 using Microsoft.EntityFrameworkCore;

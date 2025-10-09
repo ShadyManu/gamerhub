@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Application.Commons.Interfaces.Auth;
 using Application.Commons.Interfaces.Repositories.Hub.Rooms;
 using Application.Commons.Result;
@@ -58,7 +59,7 @@ public class DeleteUsersFromRoomCommandHandlerTest
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
         _roomParticipantRepositoryMock.Setup(r => r.ExecuteDeleteAsync(
-                It.IsAny<System.Linq.Expressions.Expression<Func<RoomParticipantEntity, bool>>>(), 
+                It.IsAny<Expression<Func<RoomParticipantEntity, bool>>>(), 
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(usersToDelete.Count);
 
@@ -69,7 +70,7 @@ public class DeleteUsersFromRoomCommandHandlerTest
         Assert.Null(result.Error);
         Assert.True(result.Data);
         _roomParticipantRepositoryMock.Verify(r => r.ExecuteDeleteAsync(
-            It.IsAny<System.Linq.Expressions.Expression<Func<RoomParticipantEntity, bool>>>(), 
+            It.IsAny<Expression<Func<RoomParticipantEntity, bool>>>(), 
             It.IsAny<CancellationToken>()), Times.Once);
     }
 }
