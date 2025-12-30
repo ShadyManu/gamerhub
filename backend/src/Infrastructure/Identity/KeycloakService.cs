@@ -412,7 +412,7 @@ public partial class KeycloakService : IAuthService
         // If user ID is not provided, search for the user by email
         if (string.IsNullOrEmpty(userId))
         {
-            var searchUserResponse = await _http.GetAsync($"{_user}?email={email}");
+            var searchUserResponse = await _http.GetAsync($"{_userEndpoint}?email={email}");
             if (!searchUserResponse.IsSuccessStatusCode)
             {
                 return false;
