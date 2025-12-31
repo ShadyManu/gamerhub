@@ -195,7 +195,9 @@ npm start
 
 In your local environment, you need to manually create two blob containers ('users' and 'sessions', both lowercase) while using azurite docker image. You can use the app 'Microsoft Azure Storage Explorer' to do that, otherwise all the features of uploading images will fail because blob storage api will not find the containers.
 After creating them, you need to right click on the container -> Set Public Access Level -> Public read access for blobs only.
-You could possibly check if the container exists, if not use the api CreateContainer, but instead of doing that check everytime you hit the service, it's just better to create it manually.
+At first, the 'Home' page will be empty, even if we start searching. This is because the 'Games' table in our database is empty, and it's needed a seeding. To understand more how this works, check the
+**Background Jobs -> PopulateGamesFromSteamApiJob**
+section, which explain how this table gets automatically populated, and eventually you can contact me for a first seeding (becuase otherwise it will take weeks to fetch all Steam games).
 
 ---
 
