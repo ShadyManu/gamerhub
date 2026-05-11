@@ -38,13 +38,38 @@
 
 ## 🖼️ Screenshots
 
-| Profile                                           |                                                     |                                                            |
-| ------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
-| ![Profile1](./docs/screenshots/profile/login.png) | ![Profile2](./docs/screenshots/profile/profile.png) | ![Profile3](./docs/screenshots/profile/manage_account.png) |
-| Home                                              |                                                     |                                                            |
-| ![Home1](./docs/screenshots/home/home.png)        | ![Home2](./docs/screenshots/home/description.png)   | ![Home3](./docs/screenshots/home/reviews.png)              |
-| Hub                                               |                                                     |                                                            |
-| ![Rooms1](./docs/screenshots/hub/rooms.png)       | ![Rooms2](./docs/screenshots/hub/sessions.png)      | ![Rooms3](./docs/screenshots/hub/session.png)              |
+<table>
+  <tr>
+    <th colspan="3">Profile</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="./docs/screenshots/profile/login.png" height="500"></td>
+    <td align="center"><img src="./docs/screenshots/profile/profile.png" height="500"></td>
+    <td align="center"><img src="./docs/screenshots/profile/manage_account.png" height="500"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan="3">Home</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="./docs/screenshots/home/home.png" height="500"></td>
+    <td align="center"><img src="./docs/screenshots/home/description.png" height="500"></td>
+    <td align="center"><img src="./docs/screenshots/home/reviews.png" height="500"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan="3">Hub</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="./docs/screenshots/hub/rooms.png" height="500"></td>
+    <td align="center"><img src="./docs/screenshots/hub/sessions.png" height="500"></td>
+    <td align="center"><img src="./docs/screenshots/hub/session.png" height="500"></td>
+  </tr>
+</table>
 
 ---
 
